@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -45,8 +46,11 @@ public class CustomerSpawner : MonoBehaviour
     public List<CustomerWaveItem> endlessPool = new List<CustomerWaveItem>(); // uses customer, cost, spawnChance
     public int startingBudget = 10;
     public int budgetPerWave = 5;
-
     public int CurrentWave { get; private set; } = -1;
+    public string WaveLabel => endlessMode
+        ? "Wave " + (CurrentWave + 1)
+        : "Wave " + (CurrentWave + 1) + "/" + waves.Count;
+
     public event Action<int> WaveStarted;
     public event Action<int> WaveCompleted;
     public event Action AllWavesCompleted;
@@ -87,6 +91,12 @@ public class CustomerSpawner : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        if (LevelSettings.EndlessMode) endlessMode = true;
+        LevelSettings.EndlessMode = endlessMode;
+    }
+
     private void OnEnable()  { PlayerInfo.DifficultyChanged += OnDifficultyChanged; }
     private void OnDisable() { PlayerInfo.DifficultyChanged -= OnDifficultyChanged; }
 
@@ -118,15 +128,18 @@ public class CustomerSpawner : MonoBehaviour
         return floor + (baseInterval - floor) * Mathf.Pow(dayDecay, Mathf.Max(0, day - 1));
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
         tutorial = FindAnyObjectByType<Tutorial>();
         playerInfo = FindAnyObjectByType<PlayerInfo>();
         OnDifficultyChanged(PlayerInfo.CurrentDifficulty);
+        yield return null;
+
         started = true;
         InvokeRepeating(nameof(SpawnCustomer), 1f, spawnInterval);
         StartNextWave();
     }
+
     private void Update()
     {
         if (!started || spawningStopped || allDone) return;
@@ -141,6 +154,15 @@ public class CustomerSpawner : MonoBehaviour
 
             waveActive = false;
             WaveCompleted?.Invoke(CurrentWave);
+
+            //Players must hold a passing score at the end of every wave
+            if (endlessMode && playerInfo != null && playerInfo.stars < LevelSettings.StarsToWin)
+            {
+                allDone = true;
+                StopSpawning();
+                playerInfo.EndGame();   // stars are below StarsToWin, so this shows the lose screen
+                return;
+            }
 
             if (!endlessMode && CurrentWave >= waves.Count - 1)
             {

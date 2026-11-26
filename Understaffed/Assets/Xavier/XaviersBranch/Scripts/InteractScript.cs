@@ -21,6 +21,9 @@ public class InteractScript : MonoBehaviour
     [SerializeField] private GameObject gridField;
     [SerializeField] private LayerMask _groundLayer;
 
+    [Header("Car")]
+    [SerializeField] private CarNavigator car;
+
     private bool pressing;
     private Vector2 pressStart;
 
@@ -77,17 +80,20 @@ public class InteractScript : MonoBehaviour
         Ray ray = _camera.ScreenPointToRay(screenPosition);
 
         if (_drawDebugRay)
-        {
             Debug.DrawRay(ray.origin, ray.direction * 1000, Color.red, 1f);
-        }
 
         if (Physics.Raycast(ray, out RaycastHit hit, 1000, _hitLayers))
         {
             if (hit.collider.TryGetComponent<IInteractable>(out var interactable))
             {
                 interactable.Interact(hit);
+                return;
             }
         }
+
+        // Nothing interactable was tapped, so send the car to the ground point
+        if (car != null && Physics.Raycast(ray, out RaycastHit groundHit, 1000f, _groundLayer))
+            car.DriveTo(groundHit.point);
     }
 
     private void UpdateGroundHover()

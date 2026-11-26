@@ -16,6 +16,8 @@ public class CutsceneStart : MonoBehaviour
     [SerializeField] private int columns;
     [SerializeField] private int totalCustomers;
     [SerializeField] private List<GameObject> UIGameObjectsToDisable;
+    public enum HideMode { CanvasGroup, Deactivate }
+    [SerializeField] private HideMode hideMode = HideMode.CanvasGroup;
 
     //Made at runtime
     [SerializeField] private List<GameObject> randomListDeleteLater;
@@ -64,43 +66,116 @@ public class CutsceneStart : MonoBehaviour
     private readonly List<CutsceneWalker> walkers = new List<CutsceneWalker>();
     private Vector3 shakeAxis = Vector3.right;
 
-    private void Start()
+    private struct GroupState
     {
-        Initialize();
-        SpawnRoomsAndCustomers();
-        FrameCamera();
-        StartCoroutine(CutsceneRoutine());
+        public CanvasGroup group;
+        public float alpha;
+        public bool interactable;
+        public bool blocksRaycasts;
+    }
+    private readonly List<GroupState> savedGroups = new List<GroupState>();
+    private bool uiHidden;
+
+    private void Awake()
+    {
+        Time.timeScale = 1f;
     }
 
-    private void Initialize()
+    private void Start()
     {
-        customerSpawner = FindAnyObjectByType<CustomerSpawner>();
-        if (mainCamera == null) { mainCamera = FindAnyObjectByType<CameraPan>().GetComponent<Camera>(); }
-        if (introCamera == null) { introCamera = this.GetComponent<Camera>(); }
-
-        foreach (var obj in UIGameObjectsToDisable)
+        //Bad setup causes no cutscene
+        if (!Initialize())
         {
-            obj.SetActive(false);
+            EndCutscene();
+            return;
         }
 
-        foreach (var waves in customerSpawner.waves)
+        SpawnRoomsAndCustomers();
+        FrameCamera();
+        SetUIVisible(false);
+        StartCoroutine(CutsceneRoutine());
+    }
+    private bool Initialize()
+    {
+        customerSpawner = FindAnyObjectByType<CustomerSpawner>();
+        if (customerSpawner == null)
         {
-            foreach (var waveItems in waves.items)
+            return false;
+        }
+
+        if (introCamera == null) introCamera = GetComponent<Camera>();
+
+        if (mainCamera == null)
+        {
+            CameraPan pan = FindAnyObjectByType<CameraPan>();
+            if (pan != null)
             {
-                totalCustomers += waveItems.amountToBeSpawned;
-                for (int i = 0; i < waveItems.amountToBeSpawned; i++)
+                foreach (Camera cam in pan.GetComponentsInChildren<Camera>(true))
                 {
-                    customers.Add(waveItems.customer.gameObject.GetComponent<VisualCustomerLink>().cutsceneCustomers);
+                    if (cam == introCamera) continue;
+                    mainCamera = cam;
+                    break;
                 }
             }
         }
+
+        if (introCamera == null || RoomOriginSpawnPoint == null || playerRooms == null || playerRooms.Count == 0)
+        {
+            return false;
+        }
+
+        customers.Clear();
+        walkers.Clear();
+        randomListDeleteLater.Clear();
+
+        if (customerSpawner.endlessMode)
+        {
+            //Only shows first wave customers in endless
+            List<GameObject> firstWave = customerSpawner.BuildWave(0);
+            if (firstWave != null)
+            {
+                foreach (GameObject prefab in firstWave) AddCutsceneCustomer(prefab);
+            }
+        }
+        else
+        {
+            foreach (var wave in customerSpawner.waves)
+            {
+                foreach (var item in wave.items)
+                {
+                    for (int i = 0; i < item.amountToBeSpawned; i++) AddCutsceneCustomer(item.customer);
+                }
+            }
+        }
+
+        totalCustomers = customers.Count;
         Debug.Log("Cutscene: There are " + totalCustomers + " customers coming in today");
+
+        if (totalCustomers == 0)
+        {
+            Debug.LogWarning("Cutscene: no customers to show, skipping the cutscene.");
+            return false;
+        }
 
         int gridSize = Mathf.CeilToInt(Mathf.Sqrt(totalCustomers));
         rows = gridSize;
         columns = gridSize;
 
         Debug.Log("Cutscene: rows: " + rows + ", columns: " + columns);
+        return true;
+    }
+
+    private void AddCutsceneCustomer(GameObject prefab)
+    {
+        if (prefab == null) return;
+
+        VisualCustomerLink link = prefab.GetComponent<VisualCustomerLink>();
+        if (link == null || link.cutsceneCustomers == null)
+        {
+            return;
+        }
+
+        customers.Add(link.cutsceneCustomers);
     }
 
     //Spawn the rooms and customers in a grid, and set up their walk paths
@@ -218,78 +293,84 @@ public class CutsceneStart : MonoBehaviour
 
     private IEnumerator CutsceneRoutine()
     {
-        float popSpacing = walkers.Count > 1
-            ? Mathf.Max(0f, (popInDuration - popAnimTime) / (walkers.Count - 1))
-            : 0f;
-
-        float elapsed = 0f;
-        while (elapsed < popInDuration)
+        try
         {
-            for (int i = 0; i < walkers.Count; i++)
-            {
-                var walker = walkers[i];
-                if (walker.transform == null || walker.room == null) continue;
+            float popSpacing = walkers.Count > 1
+                ? Mathf.Max(0f, (popInDuration - popAnimTime) / (walkers.Count - 1))
+                : 0f;
 
-                float time = Mathf.Clamp01((elapsed - i * popSpacing) / popAnimTime);
-                float scale = EaseOutBack(time);
-                walker.room.localScale = walker.roomScale * scale;
-                walker.transform.localScale = walker.customerScale * scale;
+            float elapsed = 0f;
+            while (elapsed < popInDuration)
+            {
+                for (int i = 0; i < walkers.Count; i++)
+                {
+                    var walker = walkers[i];
+                    if (walker.transform == null || walker.room == null) continue;
+
+                    float time = Mathf.Clamp01((elapsed - i * popSpacing) / popAnimTime);
+                    float scale = EaseOutBack(time);
+                    walker.room.localScale = walker.roomScale * scale;
+                    walker.transform.localScale = walker.customerScale * scale;
+                }
+
+                yield return null;
+                elapsed += Time.deltaTime;
             }
 
-            yield return null;
-            elapsed += Time.deltaTime;
-        }
+            foreach (var walker in walkers)
+            {
+                if (walker.transform == null || walker.room == null) continue;
+                walker.room.localScale = walker.roomScale;
+                walker.transform.localScale = walker.customerScale;
+            }
 
-        foreach (var walker in walkers)
-        {
-            if (walker.transform == null || walker.room == null) continue;
-            walker.room.localScale = walker.roomScale;
-            walker.transform.localScale = walker.customerScale;
-        }
+            float dashTime = Mathf.Max(0.1f, panicPhaseDuration - panicTime - maxStagger - endHold);
+            float phaseEnd = panicPhaseDuration - endHold;
+            elapsed = 0f;
 
-        float dashTime = Mathf.Max(0.1f, panicPhaseDuration - panicTime - maxStagger - endHold);
-        float phaseEnd = panicPhaseDuration - endHold;
-        elapsed = 0f;
+            while (elapsed < phaseEnd)
+            {
+                foreach (var walker in walkers)
+                {
+                    if (walker.transform == null) continue;
 
-        while (elapsed < phaseEnd)
-        {
+                    float local = elapsed - walker.stagger;
+
+                    if (local < panicTime)
+                    {
+                        //Panic shake
+                        float shake = Mathf.Sin(Mathf.Max(0f, local) * shakeFrequency) * shakeAmount;
+                        float hop = Mathf.Abs(Mathf.Sin(Mathf.Max(0f, local) * hopFrequency)) * hopHeight;
+                        walker.transform.position = walker.from + shakeAxis * shake + Vector3.up * hop;
+                        SetWalkAnimation(walker, false, 1f);
+                    }
+                    else
+                    {
+                        //Customers run out of their homes
+                        float time = Mathf.Clamp01((local - panicTime) / dashTime);
+                        float eased = time * time;
+                        walker.transform.position = Vector3.Lerp(walker.from, walker.to, eased);
+                        SetWalkAnimation(walker, time < 1f, dashAnimSpeed);
+                    }
+                }
+
+                yield return null;
+                elapsed += Time.deltaTime;
+            }
+
             foreach (var walker in walkers)
             {
                 if (walker.transform == null) continue;
-
-                float local = elapsed - walker.stagger;
-
-                if (local < panicTime)
-                {
-                    //Panic shake
-                    float shake = Mathf.Sin(Mathf.Max(0f, local) * shakeFrequency) * shakeAmount;
-                    float hop = Mathf.Abs(Mathf.Sin(Mathf.Max(0f, local) * hopFrequency)) * hopHeight;
-                    walker.transform.position = walker.from + shakeAxis * shake + Vector3.up * hop;
-                    SetWalkAnimation(walker, false, 1f);
-                }
-                else
-                {
-                    //Customers run out of their homes
-                    float time = Mathf.Clamp01((local - panicTime) / dashTime);
-                    float eased = time * time;
-                    walker.transform.position = Vector3.Lerp(walker.from, walker.to, eased);
-                    SetWalkAnimation(walker, time < 1f, dashAnimSpeed);
-                }
+                walker.transform.position = walker.to;
+                SetWalkAnimation(walker, false, 1f);
             }
 
-            yield return null;
-            elapsed += Time.deltaTime;
+            yield return new WaitForSeconds(endHold);
         }
-
-        foreach (var walkers in walkers)
+        finally
         {
-            if (walkers.transform == null) continue;
-            walkers.transform.position = walkers.to;
-            SetWalkAnimation(walkers, false, 1f);
+            EndCutscene();
         }
-
-        yield return new WaitForSeconds(endHold);
-        EndCutscene();
     }
 
     //Room pop feeling
@@ -309,19 +390,68 @@ public class CutsceneStart : MonoBehaviour
         walker.animator.SetBool(IsMovingFront, moving && !walker.movingSide);
     }
 
+    private void SetUIVisible(bool visible)
+    {
+        if (UIGameObjectsToDisable == null) return;
+
+        if (hideMode == HideMode.Deactivate)
+        {
+            foreach (GameObject obj in UIGameObjectsToDisable)
+                if (obj != null) obj.SetActive(visible);
+            return;
+        }
+
+        if (!visible)
+        {
+            if (uiHidden) return;
+            uiHidden = true;
+            savedGroups.Clear();
+
+            foreach (GameObject obj in UIGameObjectsToDisable)
+            {
+                if (obj == null) continue;
+
+                CanvasGroup group = obj.GetComponent<CanvasGroup>();
+                if (group == null) group = obj.AddComponent<CanvasGroup>();
+
+                savedGroups.Add(new GroupState
+                {
+                    group = group,
+                    alpha = group.alpha,
+                    interactable = group.interactable,
+                    blocksRaycasts = group.blocksRaycasts
+                });
+
+                group.alpha = 0f;
+                group.interactable = false;
+                group.blocksRaycasts = false;
+            }
+        }
+        else
+        {
+            foreach (GroupState state in savedGroups)
+            {
+                if (state.group == null) continue;
+                state.group.alpha = state.alpha;
+                state.group.interactable = state.interactable;
+                state.group.blocksRaycasts = state.blocksRaycasts;
+            }
+            savedGroups.Clear();
+            uiHidden = false;
+        }
+    }
+
     private void EndCutscene()
     {
-        introCamera.gameObject.SetActive(false);
-        mainCamera.gameObject.SetActive(true);
-
-        foreach (var obj in UIGameObjectsToDisable)
-        {
-            obj.SetActive(true);
-        }
+        if (mainCamera != null) mainCamera.gameObject.SetActive(true);
+        SetUIVisible(true);
 
         foreach (var obj in randomListDeleteLater)
         {
-            Destroy(obj);
+            if (obj != null) Destroy(obj);
         }
+        randomListDeleteLater.Clear();
+
+        if (mainCamera != null && introCamera != null) introCamera.gameObject.SetActive(false);
     }
 }

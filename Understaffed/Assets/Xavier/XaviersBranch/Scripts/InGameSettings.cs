@@ -38,6 +38,8 @@ public class InGameSettings : MonoBehaviour
 
     public void OpenLevel(string levelName)
     {
+        Time.timeScale = 1f;
+        _settingsIsOpen = false;
         SceneManager.LoadScene(levelName);
     }
 

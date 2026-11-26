@@ -1674,11 +1674,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  line: []
   lineStart: {fileID: 41625363}
   lineDirection: {fileID: 41625363}
   lineSpacing: 1
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0.8
@@ -17921,11 +17921,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  line: []
   lineStart: {fileID: 629923407}
   lineDirection: {fileID: 629923407}
   lineSpacing: 1
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0.8
@@ -18795,11 +18795,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  line: []
   lineStart: {fileID: 668323581}
   lineDirection: {fileID: 668323581}
   lineSpacing: 1
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0.8
@@ -20847,11 +20847,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  line: []
   lineStart: {fileID: 1089506753}
   lineDirection: {fileID: 1089506753}
   lineSpacing: 1
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0.8
@@ -27548,11 +27548,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  line: []
   lineStart: {fileID: 983628411}
   lineDirection: {fileID: 983628411}
   lineSpacing: 1
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0.8
@@ -45504,11 +45504,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::foodStation
-  line: []
   lineStart: {fileID: 1397145319}
   lineDirection: {fileID: 481406598}
   lineSpacing: 1.5
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0
@@ -47369,11 +47369,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  line: []
   lineStart: {fileID: 1595870501}
   lineDirection: {fileID: 1595870501}
   lineSpacing: 1
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0.8
@@ -52549,11 +52549,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84548a5e425208341a42ce694d4f6b80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  line: []
   lineStart: {fileID: 1745009390}
   lineDirection: {fileID: 1745009390}
   lineSpacing: 1
   isCheckout: 0
+  isDriveThru: 0
   linkedStation: {fileID: 0}
   stats: {fileID: 0}
   baseServeTime: 0.8
@@ -61838,6 +61838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CustomerSpawner
   spawnPoint: {fileID: 2119763382}
   parkingManager: {fileID: 3745736}
+  driveThruLane: {fileID: 0}
   entryList:
   - storeFrontPoint: {fileID: 1059618800}
     entryPoint: {fileID: 796707693}
@@ -63054,6 +63055,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 359251522292767715, guid: 6c3f0cda457361a4986542b97ad05dbf, type: 3}
+      propertyPath: m_RendererIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 359251522292767715, guid: 6c3f0cda457361a4986542b97ad05dbf, type: 3}
+      propertyPath: m_RenderPostProcessing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 456667984630168186, guid: 6c3f0cda457361a4986542b97ad05dbf, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.5

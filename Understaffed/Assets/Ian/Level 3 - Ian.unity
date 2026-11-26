@@ -40034,16 +40034,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 183670534377931930, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
-      propertyPath: UIGameObjectsToDisable.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 183670534377931930, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
       propertyPath: 'UIGameObjectsToDisable.Array.data[0]'
       value: 
       objectReference: {fileID: 1536653546}
     - target: {fileID: 5830134573011357142, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
       propertyPath: m_Name
       value: IntroCutscene
+      objectReference: {fileID: 0}
+    - target: {fileID: 5834035202954985407, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
+      propertyPath: m_RendererIndex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6142692629010636215, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -44485,6 +44485,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 359251522292767715, guid: 6c3f0cda457361a4986542b97ad05dbf, type: 3}
+      propertyPath: m_RendererIndex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 456667984630168186, guid: 6c3f0cda457361a4986542b97ad05dbf, type: 3}
       propertyPath: m_LocalPosition.x
       value: -15.5
