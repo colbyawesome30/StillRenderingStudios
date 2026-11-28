@@ -158,11 +158,13 @@ MonoBehaviour:
   _hitLayers:
     serializedVersion: 2
     m_Bits: 2551
+  dragThreshold: 10
   _drawDebugRay: 0
   gridField: {fileID: 0}
   _groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  car: {fileID: 0}
 --- !u!114 &5774840839917116033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,6 +188,8 @@ MonoBehaviour:
   fillImage: {fileID: 0}
   winScreen: {fileID: 0}
   loseScreen: {fileID: 0}
+  starPenaltyPerTrash: 0.1
+  maxTrashPenalty: 1.5
   _difficulty: 2
 --- !u!114 &1383877216261282066
 MonoBehaviour:
@@ -242,26 +246,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a37851c42f5c58c4ea047a172de2b0c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DitherZoom
-  _camera: {fileID: 3265683538097297081}
   ditherMaterials:
   - material: {fileID: 2100000, guid: 0daadf31c4176bd4ab690601e13fac4a, type: 2}
-    ditherZoomedIn: 0
-    ditherZoomedOut: 1
+    ditherMin: 0
+    ditherMax: 1
   - material: {fileID: 2100000, guid: f2d71d70fab2dc04bafeddaae6b79e96, type: 2}
-    ditherZoomedIn: 0
-    ditherZoomedOut: 1
+    ditherMin: 0
+    ditherMax: 1
   - material: {fileID: 2100000, guid: 9360eb0923d942949a1f58285b20d1c9, type: 2}
-    ditherZoomedIn: 0
-    ditherZoomedOut: 1
+    ditherMin: 0
+    ditherMax: 1
   - material: {fileID: 2100000, guid: 55410f145c57e7e449e74d49b0d4da90, type: 2}
-    ditherZoomedIn: 0.1
-    ditherZoomedOut: 1
+    ditherMin: 0
+    ditherMax: 0.4
   - material: {fileID: 2100000, guid: 9b7db266cce951b44b1464b16101bdfe, type: 2}
-    ditherZoomedIn: 0
-    ditherZoomedOut: 1
+    ditherMin: 0
+    ditherMax: 1
   - material: {fileID: 2100000, guid: b34ed50dbb9738446ae1158cb279ccca, type: 2}
-    ditherZoomedIn: 0
-    ditherZoomedOut: 1
+    ditherMin: 0
+    ditherMax: 1
   - material: {fileID: 2100000, guid: 115f8e808ffb39c4d959813db123e509, type: 2}
-    ditherZoomedIn: 0.1
-    ditherZoomedOut: 1
+    ditherMin: 0
+    ditherMax: 1
+  innerRadius: 0.5
+  outerRadius: 0.8
+  centerOffset: {x: 0, y: 0}

@@ -15707,7 +15707,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 15bb5293bab467642ad1db59a76c2b98, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 942cfee014cc52a4884f0352733de681, type: 2}
 --- !u!1001 &781861658
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44982,7 +44982,19 @@ MonoBehaviour:
       spawnChance: 1
   timeBetweenWaves: 10
   endlessMode: 0
-  endlessPool: []
+  endlessPool:
+  - customer: {fileID: 5519701519376992259, guid: 68eb7ee229ddd8d439ba40811dfc25cb, type: 3}
+    amountToBeSpawned: 2
+    cost: 1
+    spawnChance: 75
+  - customer: {fileID: 5519701519376992259, guid: f0f20a75c926f544d83dd1a228ec5289, type: 3}
+    amountToBeSpawned: 2
+    cost: 4
+    spawnChance: 50
+  - customer: {fileID: 5519701519376992259, guid: cb7118546b73e6c4ebcafd0c81db1903, type: 3}
+    amountToBeSpawned: 2
+    cost: 4
+    spawnChance: 25
   startingBudget: 10
   budgetPerWave: 5
   minSpawnInterval: 1.5
