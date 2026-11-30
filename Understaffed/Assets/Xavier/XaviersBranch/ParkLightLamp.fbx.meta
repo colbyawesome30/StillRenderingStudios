@@ -3,7 +3,22 @@ guid: bcab358635984134c9ac2434ba5f87fb
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Emission
+    second: {fileID: 2100000, guid: e03163d4c50cf114497ca1b1bc8ba445, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Food
+    second: {fileID: 2100000, guid: 436a2a82f4b273d408cd2db8c8f0d27a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Glass
+    second: {fileID: 2100000, guid: 7e8bc96a7c30dfc46b38190f1fc3a61e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

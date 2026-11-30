@@ -3,7 +3,12 @@ guid: c3e7c4b1ab2faa149a0496c8c13c7a9d
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Food
+    second: {fileID: 2100000, guid: 436a2a82f4b273d408cd2db8c8f0d27a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

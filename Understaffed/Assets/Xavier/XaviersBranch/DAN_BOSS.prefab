@@ -5531,6 +5531,7 @@ GameObject:
   - component: {fileID: 1073172450641020890}
   - component: {fileID: 5733813104821849894}
   - component: {fileID: 8682110451783221504}
+  - component: {fileID: 4027134272700029580}
   m_Layer: 7
   m_Name: DAN_BOSS
   m_TagString: Untagged
@@ -5773,6 +5774,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4027134272700029580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5519701519376992259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df4f963a10bffa74eaef1de842c568fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisualCustomerLink
+  cutsceneCustomers: {fileID: 5519701519376992259, guid: 72a89137eebeecf4994874af87b15d03, type: 3}
 --- !u!1 &5576521525786103245
 GameObject:
   m_ObjectHideFlags: 0

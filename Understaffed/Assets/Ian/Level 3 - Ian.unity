@@ -40034,16 +40034,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 183670534377931930, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 3378170569645755232}
+    - target: {fileID: 183670534377931930, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
+      propertyPath: customerSpawner
+      value: 
+      objectReference: {fileID: 2119763383}
+    - target: {fileID: 183670534377931930, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
       propertyPath: 'UIGameObjectsToDisable.Array.data[0]'
       value: 
       objectReference: {fileID: 1536653546}
     - target: {fileID: 5830134573011357142, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
       propertyPath: m_Name
       value: IntroCutscene
-      objectReference: {fileID: 0}
-    - target: {fileID: 5834035202954985407, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
-      propertyPath: m_RendererIndex
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6142692629010636215, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -43561,7 +43565,7 @@ MonoBehaviour:
     amountToBeSpawned: 2
     cost: 4
     spawnChance: 50
-  - customer: {fileID: 5519701519376992259, guid: cb7118546b73e6c4ebcafd0c81db1903, type: 3}
+  - customer: {fileID: 5519701519376992259, guid: 5bce73a89276d374abdb30f3bc83bab4, type: 3}
     amountToBeSpawned: 2
     cost: 4
     spawnChance: 25
@@ -44582,6 +44586,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c3f0cda457361a4986542b97ad05dbf, type: 3}
+--- !u!20 &3378170569645755232 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 3265683538097297081, guid: 6c3f0cda457361a4986542b97ad05dbf, type: 3}
+  m_PrefabInstance: {fileID: 3378170569645755231}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4511153401691682223
 PrefabInstance:
   m_ObjectHideFlags: 0

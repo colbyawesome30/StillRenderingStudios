@@ -18,13 +18,13 @@ public class CutsceneStart : MonoBehaviour
     [SerializeField] private List<GameObject> UIGameObjectsToDisable;
     public enum HideMode { CanvasGroup, Deactivate }
     [SerializeField] private HideMode hideMode = HideMode.CanvasGroup;
-
-    //Made at runtime
+    [SerializeField] private PopBanner startBanner;
+    [SerializeField] private PopBanner bossBanner;
+    [SerializeField] private List<GameObject> bossPrefabs;
+    [SerializeField] private bool detectBossByName = true;
+    [SerializeField] private bool holdSpawnerDuringCutscene = true;
     [SerializeField] private List<GameObject> randomListDeleteLater;
-
-    //References
     [SerializeField] private CustomerSpawner customerSpawner;
-
     [SerializeField] private float cameraDistance = 50f;
     [SerializeField] private float padding = 1f;
     [SerializeField] private float minOrthoSize = 3f;
@@ -62,8 +62,10 @@ public class CutsceneStart : MonoBehaviour
         public Animator animator;
         public bool movingSide;
         public float stagger;
+        public bool isBoss;
     }
     private readonly List<CutsceneWalker> walkers = new List<CutsceneWalker>();
+    private readonly List<bool> customerIsBoss = new List<bool>();   // same order as customers
     private Vector3 shakeAxis = Vector3.right;
 
     private struct GroupState
@@ -93,6 +95,7 @@ public class CutsceneStart : MonoBehaviour
         SpawnRoomsAndCustomers();
         FrameCamera();
         SetUIVisible(false);
+        if (holdSpawnerDuringCutscene && customerSpawner != null) customerSpawner.HoldSpawning = true;
         StartCoroutine(CutsceneRoutine());
     }
     private bool Initialize()
@@ -125,6 +128,7 @@ public class CutsceneStart : MonoBehaviour
         }
 
         customers.Clear();
+        customerIsBoss.Clear();
         walkers.Clear();
         randomListDeleteLater.Clear();
 
@@ -176,6 +180,13 @@ public class CutsceneStart : MonoBehaviour
         }
 
         customers.Add(link.cutsceneCustomers);
+        customerIsBoss.Add(IsBoss(prefab));
+    }
+
+    private bool IsBoss(GameObject prefab)
+    {
+        if (bossPrefabs != null && bossPrefabs.Contains(prefab)) return true;
+        return detectBossByName && prefab.name.IndexOf("boss", System.StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     //Spawn the rooms and customers in a grid, and set up their walk paths
@@ -241,7 +252,8 @@ public class CutsceneStart : MonoBehaviour
                 to = to,
                 animator = customer.GetComponentInChildren<Animator>(),
                 movingSide = movingSide,
-                stagger = Random.Range(0f, maxStagger)
+                stagger = Random.Range(0f, maxStagger),
+                isBoss = i < customerIsBoss.Count && customerIsBoss[i]
             };
             walkers.Add(walker);
 
@@ -299,6 +311,7 @@ public class CutsceneStart : MonoBehaviour
                 ? Mathf.Max(0f, (popInDuration - popAnimTime) / (walkers.Count - 1))
                 : 0f;
 
+            bool bossAnnounced = false;
             float elapsed = 0f;
             while (elapsed < popInDuration)
             {
@@ -306,6 +319,13 @@ public class CutsceneStart : MonoBehaviour
                 {
                     var walker = walkers[i];
                     if (walker.transform == null || walker.room == null) continue;
+
+                    // A boss just started appearing: announce it (once)
+                    if (!bossAnnounced && walker.isBoss && elapsed >= i * popSpacing)
+                    {
+                        bossAnnounced = true;
+                        if (bossBanner != null) bossBanner.Play();
+                    }
 
                     float time = Mathf.Clamp01((elapsed - i * popSpacing) / popAnimTime);
                     float scale = EaseOutBack(time);
@@ -451,6 +471,10 @@ public class CutsceneStart : MonoBehaviour
             if (obj != null) Destroy(obj);
         }
         randomListDeleteLater.Clear();
+
+        // The game starts now
+        if (startBanner != null) startBanner.Play();
+        if (customerSpawner != null) customerSpawner.HoldSpawning = false;
 
         if (mainCamera != null && introCamera != null) introCamera.gameObject.SetActive(false);
     }

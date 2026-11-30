@@ -6,6 +6,7 @@ public static class LevelProgress
     public static event Action ProgressReset;
     public static string LastEnteredLevel;
     public static string NewlyCompletedLevel;
+    public static bool OpenLevelSelect;
 
     private static string Key(string levelName) => "Completed_" + levelName;
 
@@ -26,6 +27,7 @@ public static class LevelProgress
 
         LastEnteredLevel = null;
         NewlyCompletedLevel = null;
+        OpenLevelSelect = false;
 
         ProgressReset?.Invoke();
     }

@@ -16,6 +16,9 @@ public class Tutorial : MonoBehaviour
     [SerializeField]private Button stepPreviousButton;
     [SerializeField]private RawImage videoDisplay;
     [SerializeField]private GameObject videoBorder;
+    [SerializeField] private bool rememberCompletion = false;
+    [SerializeField] private GameObject tutorialRoot;
+    private const string CompleteKey = "TutorialComplete";
 
     public AudioSource audioSource;
     [SerializeField] private AudioClip buttonClick;
@@ -39,6 +42,14 @@ public class Tutorial : MonoBehaviour
         playerInfo = Object.FindAnyObjectByType<PlayerInfo>();
         timer = Object.FindAnyObjectByType<Timer>();
 
+        if (rememberCompletion && PlayerPrefs.GetInt(CompleteKey, 0) == 1)
+        {
+            tutorialComplete = true;
+            if (playerInfo != null) playerInfo.TutorialComplete = true;
+            if (tutorialRoot != null) tutorialRoot.SetActive(false);
+            return;
+        }
+
         if (!playerInfo.TutorialComplete)
         {
             Time.timeScale = 1;
@@ -48,6 +59,8 @@ public class Tutorial : MonoBehaviour
 
     public void CheckTimerPause()
     {
+        if (timer == null) return;
+
         if (tutorialSteps[TutorialStep].pauseTimer)
         {
             timer.PauseTimer(true);
@@ -99,6 +112,12 @@ public class Tutorial : MonoBehaviour
         stepNextButton.interactable = false;
         videoDisplay.enabled = false;
         if (timer != null) timer.PauseTimer(false);   // start the countdown
+
+        if (rememberCompletion)
+        {
+            PlayerPrefs.SetInt(CompleteKey, 1);
+            PlayerPrefs.Save();
+        }
     }
 
     public void NextStep()
