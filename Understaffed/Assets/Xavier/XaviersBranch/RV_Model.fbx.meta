@@ -7,8 +7,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: ColorSheet.009
+    second: {fileID: 2100000, guid: a0d789e30f619bb4c95e54e743772934, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ColorSheetDither
+    second: {fileID: 2100000, guid: f2d71d70fab2dc04bafeddaae6b79e96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Food
     second: {fileID: 2100000, guid: 436a2a82f4b273d408cd2db8c8f0d27a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Window.008
+    second: {fileID: 2100000, guid: fb30d3ee46b42a647b05d2dd61f1f50c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
