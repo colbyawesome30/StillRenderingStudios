@@ -35,6 +35,9 @@ public class CutsceneStart : MonoBehaviour
     [SerializeField] private float panicTime = 2f;
     [SerializeField] private float maxStagger = 0.4f;
     [SerializeField] private float endHold = 0.3f;
+    [SerializeField] private AudioClip bossAnnounceSound;
+    [SerializeField] private AudioClip popInSound;
+    [SerializeField] private AudioSource audioSource;
 
     //Panic settings
     [SerializeField] private float shakeAmount = 0.12f;
@@ -324,9 +327,10 @@ public class CutsceneStart : MonoBehaviour
                     if (!bossAnnounced && walker.isBoss && elapsed >= i * popSpacing)
                     {
                         bossAnnounced = true;
+                        audioSource?.PlayOneShot(bossAnnounceSound);
                         if (bossBanner != null) bossBanner.Play();
                     }
-
+                    if (elapsed >= i * popSpacing && elapsed - Time.deltaTime < i * popSpacing) audioSource?.PlayOneShot(popInSound);
                     float time = Mathf.Clamp01((elapsed - i * popSpacing) / popAnimTime);
                     float scale = EaseOutBack(time);
                     walker.room.localScale = walker.roomScale * scale;
