@@ -130,6 +130,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RotateToCam
   cameraTransform: {fileID: 0}
   changeRot: 0
+  X: 1
+  y: 0
+  Z: 0
 --- !u!1 &940887449830439960
 GameObject:
   m_ObjectHideFlags: 0
@@ -5479,6 +5482,49 @@ MonoBehaviour:
   happySound: {fileID: 8300000, guid: cde87146b7fe5254d98d0d6d6685f6f1, type: 3}
   angrySound: {fileID: 8300000, guid: f8fd55b9fafe2bd4cb6788bc22ceac27, type: 3}
   moneySound: {fileID: 8300000, guid: 22f47616c6e3ecb49a65f5c736d07174, type: 3}
+  randomAngryAudioClips:
+  - clip: {fileID: 8300000, guid: f8fd55b9fafe2bd4cb6788bc22ceac27, type: 3}
+    probability: 1
+    clipVolume: 1
+  - clip: {fileID: 8300000, guid: ab1e3a82c8e4918428745f4aff42f94e, type: 3}
+    probability: 1
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: 760404654735afa4eb8a9e9344d50851, type: 3}
+    probability: 1
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: 22d3364043a907b4ea4ca031470c765a, type: 3}
+    probability: 1
+    clipVolume: 1
+  - clip: {fileID: 8300000, guid: f6e4537ed35ad504a8269de67ff3f822, type: 3}
+    probability: 2
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: b4a4dbf8d8d165c4fab7f37ae4d76c13, type: 3}
+    probability: 1
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: ef966ed6156d0f24a93a9bb87d34a2cd, type: 3}
+    probability: 2
+    clipVolume: 1
+  - clip: {fileID: 8300000, guid: ace79c56eec4ae841a67eac4195f5287, type: 3}
+    probability: 2
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: 23bfe92987d72a048a85b4316272f770, type: 3}
+    probability: 2
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: 7ec6b5d127ef60d4881427f12247bb05, type: 3}
+    probability: 1
+    clipVolume: 1
+  - clip: {fileID: 8300000, guid: 479cf7a91ce69bf42b9d07a78c4fae2f, type: 3}
+    probability: 2
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: 3cd4adb9d32ef5841b1571b28e888974, type: 3}
+    probability: 2
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: 2d232ebb491d84740ad3673e0741b4b9, type: 3}
+    probability: 2
+    clipVolume: 2
+  - clip: {fileID: 8300000, guid: f13160ae807f0d54085a33cb1a406100, type: 3}
+    probability: 2
+    clipVolume: 2
   isBoss: 0
   bossServeTimeMultiplier: 2.5
   bossRatingWeight: 3

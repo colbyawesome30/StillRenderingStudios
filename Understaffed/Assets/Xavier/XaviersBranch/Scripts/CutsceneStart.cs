@@ -11,7 +11,6 @@ public class CutsceneStart : MonoBehaviour
     [SerializeField] private List<GameObject> customers;
     [SerializeField] private float gridSpacing = 5f;
     [SerializeField] private GameObject RoomOriginSpawnPoint;
-
     [SerializeField] private int rows;
     [SerializeField] private int columns;
     [SerializeField] private int totalCustomers;
@@ -37,6 +36,7 @@ public class CutsceneStart : MonoBehaviour
     [SerializeField] private float endHold = 0.3f;
     [SerializeField] private AudioClip bossAnnounceSound;
     [SerializeField] private AudioClip popInSound;
+    [SerializeField] private AudioClip startSound;
     [SerializeField] private AudioSource audioSource;
 
     //Panic settings
@@ -481,5 +481,6 @@ public class CutsceneStart : MonoBehaviour
         if (customerSpawner != null) customerSpawner.HoldSpawning = false;
 
         if (mainCamera != null && introCamera != null) introCamera.gameObject.SetActive(false);
+        audioSource?.PlayOneShot(startSound);
     }
 }

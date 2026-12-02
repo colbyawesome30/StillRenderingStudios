@@ -15,6 +15,8 @@ public class DriveThruCar : MonoBehaviour, IStationCustomer
     [SerializeField] private GameObject rageSmoke;
     [Tooltip("Same yaw offset CarMovement uses to line the model up with the path")]
     [SerializeField] private float modelYawOffset = -90f;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip honkSound;
 
     //car move var
     public CarMovementVar carMoveVar;
@@ -193,8 +195,14 @@ public class DriveThruCar : MonoBehaviour, IStationCustomer
     //Check if car is angry and leave
     private void TickQueueing()
     {
-        if (AtSpot) joinedLine = true;
-        if (joinedLine && !beingServed && !enraged) DrainPatience();
+        if (AtSpot) 
+        {
+            joinedLine = true;
+            int honkChance = UnityEngine.Random.Range(1, 3);
+            if (honkChance == 1) {audioSource?.PlayOneShot(honkSound);}
+        }
+
+        if (joinedLine && !beingServed && !enraged) {DrainPatience();}
 
         //Angry car reached the front leave without being served
         if (enraged && AtSpot && station.line.IndexOf(this) == 0)

@@ -3,6 +3,7 @@ using UnityEngine.AI;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 [System.Serializable]
 public class CustomerOrderItem
@@ -35,6 +36,13 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
     [SerializeField] private AudioClip happySound;
     [SerializeField] private AudioClip angrySound;
     [SerializeField] private AudioClip moneySound;
+    [Serializable]private struct RandomAudioClip
+    {
+        public AudioClip clip;
+        public float probability;
+        public float clipVolume;
+    }
+    [SerializeField] private List<RandomAudioClip> randomAngryAudioClips;
 
     [Header("Boss")]
     public bool isBoss;
@@ -272,9 +280,10 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
                 rageSmoke.SetActive(true);
                 for (int w = 0; w < RatingWeight; w++) playerInfo.Result(0, 0f);   // boss counts extra
                 int roll = _random.Next(1, 4);
-                if (roll == 1)
+
+                if (roll ==1 || roll == 2)
                 {
-                    audioSource.PlayOneShot(angrySound);
+                    SelectRandomAngryAudioClip();
                 }
 
                 patienceBar.SetActive(false);
@@ -295,6 +304,23 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
                 break;
         }
     } // changeState handles the logic for each state and what to do when first entering that state
+
+    private void SelectRandomAngryAudioClip()
+    {
+        float totalProbability = randomAngryAudioClips.Sum(clip => clip.probability);
+        float randomValue = UnityEngine.Random.Range(0f, totalProbability);
+        float cumulativeProbability = 0f;
+
+        foreach (var clip in randomAngryAudioClips)
+        {
+            cumulativeProbability += clip.probability;
+            if (randomValue <= cumulativeProbability)
+            {
+                audioSource.PlayOneShot(clip.clip, clip.clipVolume);
+                return;
+            }
+        }
+    }
 
     private void decreasePatience()
     {
@@ -424,11 +450,11 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
         // difficulty affects how many items a customer could ask for (difficulty is 0-4)
         switch (difficulty)
         {
-            case 0: desire = Random.Range(1, 3); break;
-            case 1: desire = Random.Range(1, 5); break;
-            case 2: desire = Random.Range(1, 6); break;
-            case 3: desire = Random.Range(1, 7); break;
-            default: desire = Random.Range(1, 9); break;
+            case 0: desire = UnityEngine.Random.Range(1, 3); break;
+            case 1: desire = UnityEngine.Random.Range(1, 5); break;
+            case 2: desire = UnityEngine.Random.Range(1, 6); break;
+            case 3: desire = UnityEngine.Random.Range(1, 7); break;
+            default: desire = UnityEngine.Random.Range(1, 9); break;
         }
     }
 
@@ -449,8 +475,8 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
 
         for (int i = 0; i < desire; i++)
         {
-            foodStation pick = openStations[Random.Range(0, openStations.Count)];
-            StationItem wanted = pick.items[Random.Range(0, pick.items.Count)]; // finds a random item from the station's list of items
+            foodStation pick = openStations[UnityEngine.Random.Range(0, openStations.Count)];
+            StationItem wanted = pick.items[UnityEngine.Random.Range(0, pick.items.Count)]; // finds a random item from the station's list of items
 
             CustomerOrderItem existingOrderItem =
                 order.Find(orderItem => orderItem.stationNumber == pick.stationNumber && orderItem.itemName == wanted.itemName);
