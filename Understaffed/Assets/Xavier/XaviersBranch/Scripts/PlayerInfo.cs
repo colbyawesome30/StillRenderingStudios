@@ -143,8 +143,10 @@ public class PlayerInfo : MonoBehaviour
         }
 
         // your original code put both screens inside the win check, so the lose screen could never show alone
-        if (winScreen != null) {winScreen.SetActive(won); audioSource?.PlayOneShot(winSound);}
-        if (loseScreen != null) {loseScreen.SetActive(!won); audioSource?.PlayOneShot(loseSound);}
+        if (winScreen != null) winScreen.SetActive(won);
+        if (loseScreen != null) loseScreen.SetActive(!won);
+
+        audioSource?.PlayOneShot(won ? winSound : loseSound);
 
         GameObject screen = won ? winScreen : loseScreen;
         Time.timeScale = 0.1f;

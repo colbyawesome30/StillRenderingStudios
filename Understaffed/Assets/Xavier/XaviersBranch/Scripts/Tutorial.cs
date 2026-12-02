@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
 public class Tutorial : MonoBehaviour
 {
+    [SerializeField] private float voiceGain = 3f;
     public bool tutorialComplete;
     private PlayerInfo playerInfo;
     private Timer timer;
@@ -33,7 +35,9 @@ public class Tutorial : MonoBehaviour
         public bool pauseTimer;
         public bool freezeGame;
         public bool hasVideo => video != null;
+        public AudioClip stepAudio;
     }
+    [SerializeField] private AudioSource voiceSource;
 
     [SerializeField]public List<StepInformation> tutorialSteps = new List<StepInformation>();
 
@@ -41,6 +45,16 @@ public class Tutorial : MonoBehaviour
     {
         playerInfo = Object.FindAnyObjectByType<PlayerInfo>();
         timer = Object.FindAnyObjectByType<Timer>();
+
+        if (voiceSource == null)
+        {
+            voiceSource = gameObject.AddComponent<AudioSource>();
+            voiceSource.playOnAwake = false;
+        }
+
+        VoiceGain gainFilter = voiceSource.GetComponent<VoiceGain>();
+        if (gainFilter == null) gainFilter = voiceSource.gameObject.AddComponent<VoiceGain>();
+        gainFilter.gain = voiceGain;
 
         if (rememberCompletion && PlayerPrefs.GetInt(CompleteKey, 0) == 1)
         {
@@ -137,7 +151,7 @@ public class Tutorial : MonoBehaviour
             CheckStepCompletion();
             UpdatePreviousButtonState();
             Debug.Log("Tutorial Step: " + TutorialStep);
-            audioSource.PlayOneShot(buttonClick);
+            audioSource.PlayOneShot(buttonClick, 0.3f);
         }
         if (TutorialStep == tutorialSteps.Count - 1)
         {
@@ -156,7 +170,7 @@ public class Tutorial : MonoBehaviour
         }
         UpdatePreviousButtonState();
         Debug.Log("Tutorial Step: " + TutorialStep);
-        audioSource.PlayOneShot(buttonClick);
+        audioSource.PlayOneShot(buttonClick, 0.3f);
     }
 
     public void SetText()
@@ -170,6 +184,7 @@ public class Tutorial : MonoBehaviour
             videoDisplay.GetComponent<VideoPlayer>().clip = tutorialSteps[TutorialStep].video;
             videoDisplay.GetComponent<VideoPlayer>().Play();
         }
+        PlayStepAudio();
     }
 
     public void CheckStepCompletion()
@@ -182,5 +197,19 @@ public class Tutorial : MonoBehaviour
         {
             stepNextButton.interactable = false;
         }
+    }
+
+    private void PlayStepAudio()
+    {
+        if (voiceSource == null) return;
+
+        voiceSource.Stop();
+
+        AudioClip clip = tutorialSteps[TutorialStep].stepAudio;
+        if (clip == null) return;
+
+        voiceSource.clip = clip;
+        voiceSource.volume = 1f;
+        voiceSource.Play();
     }
 }

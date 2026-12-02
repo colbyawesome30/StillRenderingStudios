@@ -1131,6 +1131,7 @@ GameObject:
   - component: {fileID: 6137354839949063690}
   - component: {fileID: 1545273275408856595}
   - component: {fileID: 683629740061611901}
+  - component: {fileID: 2077688688325624338}
   m_Layer: 5
   m_Name: Tutorial
   m_TagString: Untagged
@@ -1234,6 +1235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a6a2add04ea5dc408b9748547b86983, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial
+  voiceGain: 3.5
   tutorialComplete: 0
   TutorialStep: 0
   stepDescriptionText: {fileID: 495602954786265638}
@@ -1242,8 +1244,11 @@ MonoBehaviour:
   stepPreviousButton: {fileID: 3310835144014418477}
   videoDisplay: {fileID: 7015319016657135508}
   videoBorder: {fileID: 2052963473242613910}
+  rememberCompletion: 0
+  tutorialRoot: {fileID: 0}
   audioSource: {fileID: 683629740061611901}
   buttonClick: {fileID: 8300000, guid: c26655fa8318c62449f732fc2b9e3594, type: 3}
+  voiceSource: {fileID: 683629740061611901}
   tutorialSteps:
   - stepName: First Steps
     stepID: 0
@@ -1252,6 +1257,7 @@ MonoBehaviour:
     stepComplete: 1
     pauseTimer: 1
     freezeGame: 0
+    stepAudio: {fileID: 8300000, guid: 5c9a16a01e2cddc499531c235508e7c3, type: 3}
   - stepName: 'New Beginnings '
     stepID: 1
     stepDescription: Please drag a character from the roster on a work station.
@@ -1259,6 +1265,7 @@ MonoBehaviour:
     stepComplete: 0
     pauseTimer: 1
     freezeGame: 0
+    stepAudio: {fileID: 8300000, guid: d6907248e8483d149a307552106b80d2, type: 3}
   - stepName: Upgrades People Upgrades!
     stepID: 2
     stepDescription: Select a workstation. Watch the green circle and pop up appear.
@@ -1266,6 +1273,7 @@ MonoBehaviour:
     stepComplete: 0
     pauseTimer: 1
     freezeGame: 0
+    stepAudio: {fileID: 8300000, guid: 7635e66467387bd48ad09eb85c08f8a4, type: 3}
   - stepName: Better Service
     stepID: 2
     stepDescription: Upgrade the work station.
@@ -1273,6 +1281,7 @@ MonoBehaviour:
     stepComplete: 0
     pauseTimer: 1
     freezeGame: 0
+    stepAudio: {fileID: 8300000, guid: d85795b2636c59849afd829efb4d1cd6, type: 3}
   - stepName: Role Shift
     stepID: 2
     stepDescription: Drag the worker to a different station.
@@ -1280,6 +1289,7 @@ MonoBehaviour:
     stepComplete: 0
     pauseTimer: 1
     freezeGame: 0
+    stepAudio: {fileID: 8300000, guid: 061db29087d071e4e94d91d57bf02987, type: 3}
   - stepName: The Customer Is Always Right
     stepID: 2
     stepDescription: Do not let the customers become unhappy. Move employees based
@@ -1288,6 +1298,7 @@ MonoBehaviour:
     stepComplete: 1
     pauseTimer: 1
     freezeGame: 0
+    stepAudio: {fileID: 8300000, guid: 7366e30c6717a7e4a809882145031e5f, type: 3}
   - stepName: Tutorial Complete
     stepID: 2
     stepDescription: Tutorial completed! Survive the shift and you are hired full
@@ -1296,6 +1307,7 @@ MonoBehaviour:
     stepComplete: 1
     pauseTimer: 0
     freezeGame: 0
+    stepAudio: {fileID: 8300000, guid: 15debc3fa827a8f41b33e631953da66b, type: 3}
 --- !u!82 &683629740061611901
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1393,3 +1405,16 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2077688688325624338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8219144602672341183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067ed58dbc4bc8646a7e947d8c3b7047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceGain
+  gain: 3.5

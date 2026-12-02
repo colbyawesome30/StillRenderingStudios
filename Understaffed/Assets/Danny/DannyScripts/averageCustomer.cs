@@ -19,7 +19,7 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
 {
     // add references to line array, station spawn, difficulty
     public int difficulty;
-
+    [SerializeField] private float audioGain = 3f;
     private float patienceTimer;
     public int rageStep = 0; // for rage movement before leaving
     private float maxPatience; // used for the patience bar fill amount in decreasePatience
@@ -111,6 +111,12 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
 
     private void Start()
     {
+        if (audioSource != null)
+        {
+            VoiceGain gainFilter = audioSource.GetComponent<VoiceGain>();
+            if (gainFilter == null) gainFilter = audioSource.gameObject.AddComponent<VoiceGain>();
+            gainFilter.gain = audioGain;
+        }
         ActiveCount++;
         counted = true;
 
@@ -407,11 +413,11 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
             int roll = _random.Next(1, 9);
             if (roll == 1 || roll == 2)
             {
-                audioSource.PlayOneShot(happySound);
+                audioSource.PlayOneShot(happySound, 0.3f);
             }
             if (roll == 8 || roll == 9)
             {
-                audioSource.PlayOneShot(moneySound);
+                audioSource.PlayOneShot(moneySound, 0.3f);
             }
             return;
         }
