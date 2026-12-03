@@ -907,6 +907,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a7178482ec52db46af7886311d6a142, type: 3}
+--- !u!1 &32030653 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2685373526733303422, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+  m_PrefabInstance: {fileID: 8148942541244236503}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &33999806 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2d8857b33d1df014e9cc398abc9c9083, type: 3}
@@ -18123,6 +18128,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 765720360648687135, guid: 867e12d2b5d1f174f974ade44e43aad9, type: 3}
+      propertyPath: glowPulseSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 765720360648687135, guid: 867e12d2b5d1f174f974ade44e43aad9, type: 3}
       propertyPath: extraBlinkObjects.Array.size
       value: 6
       objectReference: {fileID: 0}
@@ -19038,6 +19047,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2599933766657133621, guid: 2763ed0a54f70724e87cb9bc883804c0, type: 3}
+      propertyPath: glowStrength
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2599933766657133621, guid: 2763ed0a54f70724e87cb9bc883804c0, type: 3}
+      propertyPath: glowPulseSpeed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2854760775199250498, guid: 2763ed0a54f70724e87cb9bc883804c0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -19636,6 +19653,10 @@ PrefabInstance:
     - target: {fileID: 2061539451051892247, guid: 647879e8426b0234e8dc4aea5fb2163b, type: 3}
       propertyPath: stationType
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2170115580287151528, guid: 647879e8426b0234e8dc4aea5fb2163b, type: 3}
+      propertyPath: glowPulseSpeed
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2170115580287151528, guid: 647879e8426b0234e8dc4aea5fb2163b, type: 3}
       propertyPath: extraBlinkObjects.Array.size
@@ -47329,6 +47350,11 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 1.5330001, z: 0}
   m_TimeToStationary: 0.5
+--- !u!1 &1437955686 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7461325598642005544, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+  m_PrefabInstance: {fileID: 8148942541244236503}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1439482934
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50414,6 +50440,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ddbd7ace5314a7a45a8342a079e1e972, type: 3}
+--- !u!1 &1550911332 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7778926922514823814, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+  m_PrefabInstance: {fileID: 8148942541244236503}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1552467708
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59595,6 +59626,11 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1771230995 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1309160706673324526, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+  m_PrefabInstance: {fileID: 8148942541244236503}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1774997953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70418,9 +70454,37 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: glowStrength
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: glowPulseSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
       propertyPath: workerLeftOrRight
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: extraBlinkObjects.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: 'extraBlinkObjects.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1550911332}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: 'extraBlinkObjects.Array.data[3]'
+      value: 
+      objectReference: {fileID: 1437955686}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: 'extraBlinkObjects.Array.data[4]'
+      value: 
+      objectReference: {fileID: 32030653}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: 'extraBlinkObjects.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1771230995}
     - target: {fileID: 5234960538074726439, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
       propertyPath: m_Name
       value: OutdoorRegister
@@ -70488,7 +70552,7 @@ PrefabInstance:
     - target: {fileID: 9043065566271259136, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: a922cdc5b129afb40b38a5991c9f4c9f, type: 2}
+      objectReference: {fileID: 2100000, guid: a0d789e30f619bb4c95e54e743772934, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -5,12 +5,25 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
+public enum TutorialAction
+{
+    None,
+    DragWorker,
+    SelectStation,
+    UpgradeStation,
+    SwitchWorker,
+    CustomerArrived,
+    StaffUnmanned,
+    CleanTrash
+}
+
 public class Tutorial : MonoBehaviour
 {
     [SerializeField] private float voiceGain = 3f;
     public bool tutorialComplete;
     private PlayerInfo playerInfo;
     private Timer timer;
+    private CustomerSpawner spawner;
     public int TutorialStep;
     [SerializeField]private TMP_Text stepDescriptionText;
     [SerializeField]private TMP_Text stepNameText;
@@ -18,14 +31,15 @@ public class Tutorial : MonoBehaviour
     [SerializeField]private Button stepPreviousButton;
     [SerializeField]private RawImage videoDisplay;
     [SerializeField]private GameObject videoBorder;
-    [SerializeField] private bool rememberCompletion = false;
-    [SerializeField] private GameObject tutorialRoot;
+    [SerializeField]private bool rememberCompletion = false;
+    [SerializeField]private GameObject tutorialRoot;
     private const string CompleteKey = "TutorialComplete";
 
     public AudioSource audioSource;
     [SerializeField] private AudioClip buttonClick;
 
-    [System.Serializable]public class StepInformation
+    [System.Serializable]
+    public class StepInformation
     {
         public string stepName;
         public int stepID;
@@ -36,13 +50,27 @@ public class Tutorial : MonoBehaviour
         public bool freezeGame;
         public bool hasVideo => video != null;
         public AudioClip stepAudio;
+        public TutorialAction completeOn;
+        public float autoCompleteAfter = 0f;
+        public bool spawnTutorialCustomer;
+        public bool dropTutorialTrash;
     }
     [SerializeField] private AudioSource voiceSource;
 
-    [SerializeField]public List<StepInformation> tutorialSteps = new List<StepInformation>();
+    [SerializeField] public List<StepInformation> tutorialSteps = new List<StepInformation>();
+
+    private readonly HashSet<int> enteredSteps = new HashSet<int>();
+    private float stepEnterTime;
+    public bool Active => !tutorialComplete && playerInfo != null && !playerInfo.TutorialComplete;
+
+    public TutorialAction CurrentAction =>
+        TutorialStep >= 0 && TutorialStep < tutorialSteps.Count
+            ? tutorialSteps[TutorialStep].completeOn
+            : TutorialAction.None;
 
     protected void Start()
     {
+        spawner = Object.FindAnyObjectByType<CustomerSpawner>();
         playerInfo = Object.FindAnyObjectByType<PlayerInfo>();
         timer = Object.FindAnyObjectByType<Timer>();
 
@@ -71,29 +99,42 @@ public class Tutorial : MonoBehaviour
         }
     }
 
-    public void CheckTimerPause()
+    private void Update()
     {
-        if (timer == null) return;
+        if (!Active || tutorialSteps.Count == 0) return;
 
-        if (tutorialSteps[TutorialStep].pauseTimer)
+        StepInformation step = tutorialSteps[TutorialStep];
+        if (step.autoCompleteAfter > 0f && !step.stepComplete &&
+            Time.unscaledTime - stepEnterTime >= step.autoCompleteAfter)
         {
-            timer.PauseTimer(true);
-        }
-        else
-        {
-            timer.PauseTimer(false);
+            step.stepComplete = true;
+            CheckStepCompletion();   // player presses Next
         }
     }
 
-    public void CheckGameFreeze()
+    public void NotifyAction(TutorialAction action)
     {
-        if (tutorialSteps[TutorialStep].freezeGame)
+        if (!Active || action == TutorialAction.None) return;
+        if (TutorialStep >= tutorialSteps.Count) return;
+
+        StepInformation step = tutorialSteps[TutorialStep];
+        if (step.completeOn != action || step.stepComplete) return;
+
+        step.stepComplete = true;
+        NextStep();
+    }
+
+    private void EnterStep()
+    {
+        StepInformation step = tutorialSteps[TutorialStep];
+
+        if (timer != null) timer.PauseTimer(step.pauseTimer);
+        Time.timeScale = step.freezeGame ? 0f : 1f;
+        stepEnterTime = Time.unscaledTime;
+        if (enteredSteps.Add(TutorialStep) && spawner != null)
         {
-            Time.timeScale = 0;
-        }
-        else
-        {
-            Time.timeScale = 1;
+            if (step.spawnTutorialCustomer) spawner.SpawnTutorialCustomer();
+            if (step.dropTutorialTrash) spawner.DropTutorialTrash();
         }
     }
 
@@ -104,19 +145,19 @@ public class Tutorial : MonoBehaviour
 
     public void StartTutorial()
     {
-        TutorialStep = 0;
-        CheckTimerPause();
-        CheckGameFreeze();
-        SetText();
-        CheckStepCompletion();
-        UpdatePreviousButtonState();
-
         for (int i = 0; i < tutorialSteps.Count; i++)
         {
             tutorialSteps[i].stepID = i;
         }
+
+        enteredSteps.Clear();
+        TutorialStep = 0;
+        EnterStep();
+        SetText();
+        CheckStepCompletion();
+        UpdatePreviousButtonState();
     }
-    
+
     public void EndTutorial()
     {
         Time.timeScale = 1;
@@ -126,6 +167,7 @@ public class Tutorial : MonoBehaviour
         stepNextButton.interactable = false;
         videoDisplay.enabled = false;
         if (timer != null) timer.PauseTimer(false);   // start the countdown
+        if (spawner != null) spawner.ReleaseTutorialCustomer();
 
         if (rememberCompletion)
         {
@@ -146,8 +188,7 @@ public class Tutorial : MonoBehaviour
         {
             TutorialStep++;
             SetText();
-            CheckTimerPause();
-            // CheckGameFreeze();
+            EnterStep();
             CheckStepCompletion();
             UpdatePreviousButtonState();
             Debug.Log("Tutorial Step: " + TutorialStep);
@@ -158,14 +199,14 @@ public class Tutorial : MonoBehaviour
             EndTutorial();
         }
     }
+
     public void PreviousStep()
     {
         if (TutorialStep > 0)
         {
             TutorialStep--;
             SetText();
-            CheckTimerPause();
-            // CheckGameFreeze();
+            EnterStep();
             CheckStepCompletion();
         }
         UpdatePreviousButtonState();
@@ -189,14 +230,7 @@ public class Tutorial : MonoBehaviour
 
     public void CheckStepCompletion()
     {
-        if (tutorialSteps[TutorialStep].stepComplete)
-        {
-            stepNextButton.interactable = true;
-        }
-        else
-        {
-            stepNextButton.interactable = false;
-        }
+        stepNextButton.interactable = tutorialSteps[TutorialStep].stepComplete;
     }
 
     private void PlayStepAudio()

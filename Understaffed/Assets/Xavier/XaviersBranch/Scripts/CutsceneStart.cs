@@ -38,6 +38,7 @@ public class CutsceneStart : MonoBehaviour
     [SerializeField] private AudioClip popInSound;
     [SerializeField] private AudioClip startSound;
     [SerializeField] private AudioSource audioSource;
+    [SerializeField] private float voiceGain = 3f;
 
     //Panic settings
     [SerializeField] private float shakeAmount = 0.12f;
@@ -88,6 +89,12 @@ public class CutsceneStart : MonoBehaviour
 
     private void Start()
     {
+        if (audioSource != null)
+        {
+            VoiceGain gainFilter = audioSource.GetComponent<VoiceGain>();
+            if (gainFilter == null) gainFilter = audioSource.gameObject.AddComponent<VoiceGain>();
+            gainFilter.gain = voiceGain;
+        }
         //Bad setup causes no cutscene
         if (!Initialize())
         {

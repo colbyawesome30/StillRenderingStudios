@@ -70,6 +70,9 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
     public Slider patienceSlider;
     public GameObject rageSmoke;
 
+    public bool FreezePatience;
+    private Tutorial tutorial;
+
     // number of customers currently alive in the scene
     public static int ActiveCount { get; private set; }
     private bool counted;
@@ -121,6 +124,7 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
         counted = true;
 
         if (playerInfo == null) playerInfo = FindAnyObjectByType<PlayerInfo>();
+        tutorial = FindAnyObjectByType<Tutorial>();
         agent = GetComponent<NavMeshAgent>();
 
         if (orderDisplay == null) orderDisplay = GetComponentInChildren<customerOrderDisplay>(true);
@@ -262,6 +266,8 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
                     break;
                 }
                 currentStation.addCustomer(this);
+                if (FreezePatience && tutorial != null) tutorial.NotifyAction(TutorialAction.CustomerArrived);
+
                 Vector3 myLinePosition = currentStation.GetPositionForCustomer(this);
                 moveToPosition(myLinePosition);
                 break;
@@ -336,6 +342,7 @@ public class averageCustomer : MonoBehaviour, IStationCustomer
         }
 
         patienceBar.SetActive(true);
+        if (FreezePatience) return;
 
         float mult = (currentStation != null && currentStation.IsOverflowing(this)) ? overflowAngerMultiplier : 1f;
         patienceTimer -= Time.deltaTime * mult;

@@ -70,8 +70,13 @@ public class CustomerSpawner : MonoBehaviour
     private bool waveActive;
     private bool allDone;
     private float nextWaveTimer;
-
     private Tutorial tutorial;
+
+    [SerializeField] private GameObject tutorialCustomerPrefab;
+    [SerializeField] private Transform tutorialSpawnPoint;
+    [SerializeField] private GameObject tutorialTrashPrefab;
+    [SerializeField] private Transform tutorialTrashPoint;
+    public averageCustomer TutorialCustomer { get; private set; }
 
     private bool holdSpawning;
     public bool HoldSpawning
@@ -289,10 +294,10 @@ public class CustomerSpawner : MonoBehaviour
 
     private bool TutorialBlocksSpawning()
     {
-        if (holdSpawning) return true;   // <-- new
+        if (holdSpawning) return true;
         if (playerInfo == null || tutorial == null) return false;
         if (playerInfo.TutorialComplete) return false;
-        return tutorial.TutorialStep < 6;
+        return true;   // the tutorial spawns its own customer; normal waves wait
     }
 
     //Called by the car when it finishes parking
@@ -322,6 +327,37 @@ public class CustomerSpawner : MonoBehaviour
         customerScript.entryPoint = entry.entryPoint;
 
         customer.AddComponent<CustomerCarLink>().car = car;
+    }
+
+    public void SpawnTutorialCustomer()
+    {
+        if (TutorialCustomer != null || tutorialCustomerPrefab == null || entryList.Count == 0) return;
+
+        Transform spawn = tutorialSpawnPoint != null ? tutorialSpawnPoint : spawnPoint;
+        if (spawn == null) return;
+
+        GameObject go = Instantiate(tutorialCustomerPrefab, spawn.position, spawn.rotation);
+        averageCustomer c = go.GetComponent<averageCustomer>();
+        if (c == null) { Destroy(go); return; }
+
+        c.exitPoint = spawn.gameObject;
+        c.rageLeaving = spawn.gameObject;
+        c.despawnPoint = spawn.gameObject;
+        c.storeFrontPoint = entryList[0].storeFrontPoint;
+        c.entryPoint = entryList[0].entryPoint;
+        c.FreezePatience = true;   // can't rage out mid-tutorial
+        TutorialCustomer = c;
+    }
+
+    public void DropTutorialTrash()
+    {
+        if (tutorialTrashPrefab == null || tutorialTrashPoint == null) return;
+        Instantiate(tutorialTrashPrefab, tutorialTrashPoint.position, Quaternion.identity);
+    }
+
+    public void ReleaseTutorialCustomer()
+    {
+        if (TutorialCustomer != null) TutorialCustomer.FreezePatience = false;
     }
 
     public void StopSpawning()

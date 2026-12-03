@@ -109,7 +109,13 @@ public class TrashItem : MonoBehaviour, IInteractable
         timeLeft -= Time.deltaTime;
         UpdateBar();
 
-        if (timeLeft <= 0f) Destroy(gameObject);   //OnDisable remove affect on stars
+        if (timeLeft <= 0f)
+        {
+            Tutorial tut = FindAnyObjectByType<Tutorial>();
+            if (tut != null) tut.NotifyAction(TutorialAction.CleanTrash);
+
+            Destroy(gameObject);
+        }
     }
 
     private void LateUpdate()

@@ -116,7 +116,6 @@ public class UpgradeManager : MonoBehaviour
     }
 
     //Remove the previous upgrade's visuals, then spawn the current upgrade's visuals
-//Remove the previous upgrade's visuals, then spawn the current upgrade's visuals
     private void RefreshUpgradeVisuals()
     {
         //Remove previous visuals
@@ -153,7 +152,7 @@ public class UpgradeManager : MonoBehaviour
     // Upgrades are only allowed on the "Better Service" step
     private bool UpgradesLockedByTutorial =>
         tutorial != null && playerInfo != null &&
-        !playerInfo.TutorialComplete && tutorial.TutorialStep != 3;
+        !playerInfo.TutorialComplete && tutorial.CurrentAction != TutorialAction.UpgradeStation;
 
     //Upgrade shop if player has enough funds
     public void UpgradeShop()
@@ -190,12 +189,7 @@ public class UpgradeManager : MonoBehaviour
         ApplyNextUpgrade();
 
         // Tutorial
-        if (tutorial != null && !playerInfo.TutorialComplete && tutorial.TutorialStep == 3)
-        {
-            tutorial.tutorialSteps[tutorial.TutorialStep].stepComplete = true;
-            tutorial.NextStep();
-            tutorial.CheckStepCompletion();
-        }
+        if (tutorial != null) tutorial.NotifyAction(TutorialAction.UpgradeStation);
     }
 
     //Show what the next upgrade level would give
@@ -242,10 +236,17 @@ public class UpgradeManager : MonoBehaviour
         
         workerName.text = "Clerk Name: " + currentWorker.workerName;
     }
+    private bool StationNeedsAttention()
+    {
+        foreach (WorkStation s in WorkStation.All)
+            if (s.upgradeManager == this && s.NeedsAttention) return true;
+        return false;
+    }
     
     //Swap this station's worker out for a new one
     public void ChangeWorker(Worker newWorker)
     {
+        bool wasFlagged = StationNeedsAttention();
         Worker previousWorker = currentWorker;
 
         //Take away the old worker stats
@@ -280,11 +281,10 @@ public class UpgradeManager : MonoBehaviour
         RefreshStats();
 
         //Tutorial
-        if (tutorial != null && !tutorial.tutorialComplete && tutorial.TutorialStep == 4)
+        if (tutorial != null)
         {
-            tutorial.tutorialSteps[tutorial.TutorialStep].stepComplete = true;
-            tutorial.NextStep();
-            tutorial.CheckStepCompletion();
+            tutorial.NotifyAction(TutorialAction.SwitchWorker);
+            if (wasFlagged && !IsDefaultWorker) tutorial.NotifyAction(TutorialAction.StaffUnmanned);
         }
     }
 

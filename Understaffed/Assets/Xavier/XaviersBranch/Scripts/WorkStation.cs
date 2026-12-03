@@ -5,12 +5,23 @@ using UnityEngine.UI;
 
 public class WorkStation : MonoBehaviour, IInteractable
 {
+    [Header("Idle Glow")]
+    public bool idleGlow = true;
+    public Color glowColor = new Color(1f, 0.65f, 0.1f, 1f);
+    [Range(0f, 1f)] public float glowStrength = 1f;
+    [Range(1f, 6f)] public float glowIntensity = 2.5f;
+    [Range(0f, 6f)] public float glowEmission = 1.5f;
+    public float glowPulseSpeed = 1.2f;
+    private const float RendererRefreshInterval = 1f;
+    private enum VisualState { None, Glow, Alert }
+    private VisualState visualState = VisualState.None;
+    private float nextRefreshTime;
+
     public string stationName;
     public Color markerTint = Color.white;
     public string markerLabelOverride;
     public Sprite markerImage;
     public bool workerLeftOrRight;
-
     public string MarkerLabel =>
         string.IsNullOrEmpty(markerLabelOverride) ? stationName : markerLabelOverride;
 
@@ -43,9 +54,9 @@ public class WorkStation : MonoBehaviour, IInteractable
 
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+    private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
     private readonly List<Renderer> blinkRenderers = new List<Renderer>();
     private MaterialPropertyBlock blinkBlock;
-    private bool blinkingVisuals;
 
     //Station blinks while any of them needs attention
     public void SetNeedsAttention(Object source, bool needs)
@@ -90,47 +101,78 @@ public class WorkStation : MonoBehaviour, IInteractable
     private void Update()
     {
         //No blinking while building
-        bool want = NeedsAttention && !BuildMode.Active;
-        if (!want)
+        VisualState want = VisualState.None;
+        if (!BuildMode.Active)
         {
-            if (blinkingVisuals) StopBlink();
+            if (NeedsAttention) want = VisualState.Alert;
+            else if (idleGlow) want = VisualState.Glow;
+        }
+
+        if (want == VisualState.None)
+        {
+            if (visualState != VisualState.None) StopBlink();
             return;
         }
 
-        if (!blinkingVisuals) StartBlink();
+        if (want != visualState)
+        {
+            if (visualState == VisualState.Alert && Marker != null) Marker.ClearAlert();
+            visualState = want;
+            GatherRenderers();
+        }
+        else if (Time.unscaledTime >= nextRefreshTime)
+        {
+            GatherRenderers();
+        }
 
-        bool red = Mathf.FloorToInt(Time.unscaledTime / blinkInterval) % 2 == 0;
-        ApplyBlink(red);
-        if (Marker != null) Marker.SetAlertState(red, alertColor);
+        if (visualState == VisualState.Alert)
+        {
+            bool red = Mathf.FloorToInt(Time.unscaledTime / blinkInterval) % 2 == 0;
+            ApplyBlink(red);
+            if (Marker != null) Marker.SetAlertState(red, alertColor);
+        }
+        else
+        {
+            float t = Mathf.Sin(Time.unscaledTime * glowPulseSpeed) * 0.5f + 0.5f;
+            float k = t * glowStrength;
+            Color peak = glowColor * glowIntensity;
+            peak.a = 1f;
+            Color tint = Color.Lerp(Color.white, peak, k);
+
+            blinkBlock.Clear();
+            blinkBlock.SetColor(ColorId, tint);
+            blinkBlock.SetColor(BaseColorId, tint);
+            blinkBlock.SetColor(EmissionId, glowColor * (glowEmission * k));
+            foreach (var r in blinkRenderers)
+                if (r != null) r.SetPropertyBlock(blinkBlock);
+        }
     }
 
-    private void StartBlink()
+    private void GatherRenderers()
     {
-        blinkingVisuals = true;
+        nextRefreshTime = Time.unscaledTime + RendererRefreshInterval;
         if (blinkBlock == null) blinkBlock = new MaterialPropertyBlock();
 
         // gather now so upgrade visuals spawned later are included
+        foreach (var r in blinkRenderers)
+            if (r != null) r.SetPropertyBlock(null);
         blinkRenderers.Clear();
-        Transform rootT = BlinkRoot();
-        foreach (var r in rootT.GetComponentsInChildren<Renderer>(true))
+
+        AddRenderersFrom(BlinkRoot());
+        foreach (var obj in extraBlinkObjects)
+            if (obj != null) AddRenderersFrom(obj.transform);
+    }
+
+    private void AddRenderersFrom(Transform root)
+    {
+        foreach (var r in root.GetComponentsInChildren<Renderer>(true))
         {
             if (!(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
             if (stationOutline != null && r.transform.IsChildOf(stationOutline.transform)) continue;
             if (!blinkRenderers.Contains(r)) blinkRenderers.Add(r);
         }
-
-        // Specific extra objects (skips duplicates already found from the root)
-        foreach (var obj in extraBlinkObjects)
-        {
-            if (obj == null) continue;
-            foreach (var render in obj.GetComponentsInChildren<Renderer>(true))
-            {
-                if (!(render is MeshRenderer || render is SkinnedMeshRenderer)) continue;
-                if (stationOutline != null && render.transform.IsChildOf(stationOutline.transform)) continue;
-                if (!blinkRenderers.Contains(render)) blinkRenderers.Add(render);
-            }
-        }
     }
+
     //Blinking come from
     private Transform BlinkRoot()
     {
@@ -142,25 +184,35 @@ public class WorkStation : MonoBehaviour, IInteractable
 
         return HasRoot ? Root : transform;
     }
+
     //Apply colors
     private void ApplyBlink(bool red)
     {
-        if (red)
-        {
-            blinkBlock.Clear();
-            blinkBlock.SetColor(ColorId, alertColor);
-            blinkBlock.SetColor(BaseColorId, alertColor);
-        }
-        foreach (var r in blinkRenderers)
-            if (r != null) r.SetPropertyBlock(red ? blinkBlock : null);   // null = original colors
+        if (red) ApplyColor(alertColor);
+        else ClearBlockOnRenderers();
     }
+
+    private void ApplyColor(Color c)
+    {
+        blinkBlock.Clear();
+        blinkBlock.SetColor(ColorId, c);
+        blinkBlock.SetColor(BaseColorId, c);
+        foreach (var r in blinkRenderers)
+            if (r != null) r.SetPropertyBlock(blinkBlock);
+    }
+
+    private void ClearBlockOnRenderers()
+    {
+        foreach (var r in blinkRenderers)
+            if (r != null) r.SetPropertyBlock(null);
+    }
+
     //Stop blinking right now!!!!
     private void StopBlink()
     {
-        if (!blinkingVisuals) return;
-        blinkingVisuals = false;
-        foreach (var root in blinkRenderers)
-            if (root != null) root.SetPropertyBlock(null);
+        if (visualState == VisualState.None) return;
+        visualState = VisualState.None;
+        ClearBlockOnRenderers();
         blinkRenderers.Clear();
         if (Marker != null) Marker.ClearAlert();
     }
@@ -175,13 +227,7 @@ public class WorkStation : MonoBehaviour, IInteractable
         ToggleSelected(true);
 
         //Tutorial
-        if (tutorial != null && !tutorial.tutorialComplete && tutorial.TutorialStep == 2)
-        {
-            tutorial.tutorialSteps[tutorial.TutorialStep].stepComplete = true;
-            tutorial.NextStep();
-            tutorial.CheckStepCompletion();
-        }
-        //Tutorial
+        if (tutorial != null) tutorial.NotifyAction(TutorialAction.SelectStation);
     }
 
     //Toggle view

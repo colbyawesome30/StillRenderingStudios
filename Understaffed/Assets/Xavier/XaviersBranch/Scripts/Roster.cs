@@ -143,13 +143,7 @@ public class Roster : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IBe
         audioSource.PlayOneShot(sucessSound);
 
         //Tutorial
-        if (tutorial != null && !tutorial.tutorialComplete && tutorial.TutorialStep == 1)
-        {
-            tutorial.tutorialSteps[tutorial.TutorialStep].stepComplete = true;
-            tutorial.NextStep();
-            tutorial.CheckStepCompletion();
-        }
-        //Tutorial
+        if (tutorial != null) tutorial.NotifyAction(TutorialAction.DragWorker);
     }
 
     //Function for checking the drop area via raycast

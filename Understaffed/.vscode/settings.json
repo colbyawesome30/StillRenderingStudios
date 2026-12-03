@@ -67,5 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Understaffed.slnx"
+    "dotnet.defaultSolution": "Understaffed.slnx",
+    "dotnet.preferCSharpExtension": true
 }

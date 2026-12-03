@@ -6106,6 +6106,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ac73616f9fa79344eaa3004d47a8ac58, type: 3}
   m_PrefabInstance: {fileID: 274018074}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &276314682
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 276314683}
+  m_Layer: 0
+  m_Name: CustomerSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &276314683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276314682}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -54.75821, y: 20.48418, z: -72.8166}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &282141450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13939,7 +13970,7 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.25, y: 2, z: 1}
+  m_Extents: {x: 0.25, y: 2, z: 1.47}
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
@@ -20207,7 +20238,7 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.25, y: 2, z: 1}
+  m_Extents: {x: 0.25, y: 2, z: 1.22}
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
@@ -24407,7 +24438,7 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.25, y: 2, z: 1}
+  m_Extents: {x: 0.25, y: 2, z: 1.225}
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
@@ -26596,7 +26627,7 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.5, y: 0.5, z: 0.5}
+  m_Extents: {x: 0.865, y: 0.5, z: 0.5}
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
@@ -29928,6 +29959,37 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 916252578}
   m_SourcePrefab: {fileID: 100100000, guid: c3e7c4b1ab2faa149a0496c8c13c7a9d, type: 3}
+--- !u!1 &1042736668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1042736669}
+  m_Layer: 0
+  m_Name: Trashpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1042736669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042736668}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -57.25821, y: 20.48418, z: -87.3166}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1045062004 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c3e7c4b1ab2faa149a0496c8c13c7a9d, type: 3}
@@ -30181,7 +30243,7 @@ NavMeshObstacle:
   m_Enabled: 1
   serializedVersion: 3
   m_Shape: 1
-  m_Extents: {x: 0.25, y: 2, z: 1}
+  m_Extents: {x: 0.25, y: 2, z: 1.58}
   m_MoveThreshold: 0.1
   m_Carve: 1
   m_CarveOnlyStationary: 1
@@ -38725,6 +38787,22 @@ PrefabInstance:
       propertyPath: waves.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3004521535832807401, guid: 1ee9555b6f995b6498a68f949bb1467e, type: 3}
+      propertyPath: tutorialSpawnPoint
+      value: 
+      objectReference: {fileID: 276314683}
+    - target: {fileID: 3004521535832807401, guid: 1ee9555b6f995b6498a68f949bb1467e, type: 3}
+      propertyPath: tutorialTrashPoint
+      value: 
+      objectReference: {fileID: 1042736669}
+    - target: {fileID: 3004521535832807401, guid: 1ee9555b6f995b6498a68f949bb1467e, type: 3}
+      propertyPath: tutorialTrashPrefab
+      value: 
+      objectReference: {fileID: 4042098150108938033, guid: d2951bc72bf612f40825ec9a3025a90d, type: 3}
+    - target: {fileID: 3004521535832807401, guid: 1ee9555b6f995b6498a68f949bb1467e, type: 3}
+      propertyPath: tutorialCustomerPrefab
+      value: 
+      objectReference: {fileID: 5519701519376992259, guid: 68eb7ee229ddd8d439ba40811dfc25cb, type: 3}
     - target: {fileID: 3004521535832807401, guid: 1ee9555b6f995b6498a68f949bb1467e, type: 3}
       propertyPath: 'customers.Array.data[1]'
       value: 
@@ -71796,6 +71874,144 @@ PrefabInstance:
       propertyPath: buttonClick
       value: 
       objectReference: {fileID: 8300000, guid: 7324a0447cf157248836d47da3cfa245, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].stepID
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].stepID
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].stepName
+      value: Man those stations!
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].stepName
+      value: Clean Up
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].stepName
+      value: Tutorial Complete
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[1].stepAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: d6d84a687ce34f545a2a2e57441c9875, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].stepAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: c0db2955900423a4db02bbaf4a4fa21d, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].stepAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: a6d099b69edd6a8449c2ea7895849525, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].stepAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 15debc3fa827a8f41b33e631953da66b, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[1].completeOn
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[2].completeOn
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[3].completeOn
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[4].completeOn
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[5].completeOn
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].completeOn
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].pauseTimer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].completeOn
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].pauseTimer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].completeOn
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].pauseTimer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].stepComplete
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].stepComplete
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].stepComplete
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].stepDescription
+      value: Indicators will appear on the side of the screen when customers are
+        at an unmanned station.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].stepDescription
+      value: Sometimes customers will drop trash. Click the blinking objects on the
+        floor to clean them up.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].stepDescription
+      value: Tutorial completed! Survive the shift and you are hired full time!
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].autoCompleteAfter
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].dropTutorialTrash
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].autoCompleteAfter
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].dropTutorialTrash
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].autoCompleteAfter
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[8].dropTutorialTrash
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[5].spawnTutorialCustomer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8219144602672341183, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
       propertyPath: m_Name
       value: TutorialUI
@@ -72129,3 +72345,5 @@ SceneRoots:
   - {fileID: 359993331}
   - {fileID: 1591499338}
   - {fileID: 1459883760}
+  - {fileID: 1042736669}
+  - {fileID: 276314683}
