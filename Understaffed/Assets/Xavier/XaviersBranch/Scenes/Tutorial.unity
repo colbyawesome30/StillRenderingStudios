@@ -71879,6 +71879,34 @@ PrefabInstance:
       value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[1].video
+      value: 
+      objectReference: {fileID: 32900000, guid: cb23118f8b8f8044bbfb45318104cb61, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[2].video
+      value: 
+      objectReference: {fileID: 32900000, guid: b2f6a7721138c9e4081b8b5517fea4a0, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[3].video
+      value: 
+      objectReference: {fileID: 32900000, guid: 3cabc1c4213d9154da06fcb49b027b6a, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[4].video
+      value: 
+      objectReference: {fileID: 32900000, guid: 1663db5cdec10614996bc32c4910581b, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[5].video
+      value: 
+      objectReference: {fileID: 32900000, guid: 639c14600ee0a51408452247f686de95, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[6].video
+      value: 
+      objectReference: {fileID: 32900000, guid: 639c14600ee0a51408452247f686de95, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[7].video
+      value: 
+      objectReference: {fileID: 32900000, guid: 47246cc14f923d74382f778582d10bd1, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
       propertyPath: tutorialSteps.Array.data[7].stepID
       value: 2
       objectReference: {fileID: 0}
@@ -71902,6 +71930,10 @@ PrefabInstance:
       propertyPath: tutorialSteps.Array.data[1].stepAudio
       value: 
       objectReference: {fileID: 8300000, guid: d6d84a687ce34f545a2a2e57441c9875, type: 3}
+    - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tutorialSteps.Array.data[5].stepAudio
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1545273275408856595, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
       propertyPath: tutorialSteps.Array.data[6].stepAudio
       value: 
