@@ -93155,7 +93155,7 @@ MonoBehaviour:
     amountToBeSpawned: 2
     cost: 4
     spawnChance: 50
-  - customer: {fileID: 5519701519376992259, guid: cb7118546b73e6c4ebcafd0c81db1903, type: 3}
+  - customer: {fileID: 5519701519376992259, guid: 5bce73a89276d374abdb30f3bc83bab4, type: 3}
     amountToBeSpawned: 2
     cost: 4
     spawnChance: 25
@@ -93166,6 +93166,10 @@ MonoBehaviour:
   playerInfo: {fileID: 918962301}
   spawnInterval: 1
   currentDifficulty: 1
+  tutorialCustomerPrefab: {fileID: 0}
+  tutorialSpawnPoint: {fileID: 0}
+  tutorialTrashPrefab: {fileID: 0}
+  tutorialTrashPoint: {fileID: 0}
 --- !u!23 &2119763384
 MeshRenderer:
   m_ObjectHideFlags: 0
