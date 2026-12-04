@@ -9,10 +9,26 @@ public class StationNavMarkers : MonoBehaviour
     [SerializeField] private float edgePadding = 60f;
     [SerializeField] private float onScreenMargin = 0f;
     [SerializeField] private bool showLabels = true;
+    [SerializeField] private float fullGrowthSeconds = 25f;
+    [SerializeField] private float startScale = 0.6f;
+    [SerializeField] private float maxScale = 1.8f;
+    [SerializeField] private AnimationCurve growthCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+    [SerializeField] private float minShake = 0f;
+    [SerializeField] private float maxShake = 14f;
+    [SerializeField] private float minShakeSpeed = 8f;
+    [SerializeField] private float maxShakeSpeed = 40f;
+
+    private class MarkerState
+    {
+        public StationNavMarker marker;
+        public Vector3 baseScale = Vector3.one;
+        public float waitStart = -1f;
+        public float seed;
+    }
 
     private RectTransform rect;
     private Camera canvasCamera;
-    private readonly Dictionary<Transform, StationNavMarker> markers = new Dictionary<Transform, StationNavMarker>();
+    private readonly Dictionary<Transform, MarkerState> markers = new Dictionary<Transform, MarkerState>();
     private readonly HashSet<Transform> seen = new HashSet<Transform>();
     private readonly List<Transform> removeMarkers = new List<Transform>();
 
@@ -29,6 +45,7 @@ public class StationNavMarkers : MonoBehaviour
             canvasCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         }
     }
+
     //Update markers every frame
     private void LateUpdate()
     {
@@ -38,7 +55,7 @@ public class StationNavMarkers : MonoBehaviour
             if (worldCamera == null) return;
         }
 
-        bool hideAll = true && BuildMode.Active;
+        bool hideAll = BuildMode.Active;
 
         //Check markers and update their positions, delete them, or create new ones
         seen.Clear();
@@ -50,23 +67,38 @@ public class StationNavMarkers : MonoBehaviour
             Transform key = station.HasRoot ? station.Root : station.transform;
             if (key == null) continue;
 
-            if (!markers.TryGetValue(key, out StationNavMarker marker) || marker == null)
+            if (!markers.TryGetValue(key, out MarkerState state) || state.marker == null)
             {
-                marker = CreateMarker();
-                markers[key] = marker;
+                state = CreateMarker();
+                markers[key] = state;
             }
 
-            station.Marker = marker;
+            station.Marker = state.marker;
             if (!seen.Add(key)) continue;
 
             //Update marker position and label
+            StationNavMarker marker = state.marker;
             marker.SetLabel(station.stationName);
             marker.SetArrow(station.markerImage);
             marker.SetTint(station.markerTint);
 
             if (marker.label != null) marker.label.gameObject.SetActive(showLabels);
 
-            UpdateMarker(marker, key.position, hideAll);
+            bool waiting = station.NeedsAttention;
+            if (waiting)
+            {
+                if (state.waitStart < 0f) state.waitStart = Time.time;
+            }
+            else
+            {
+                state.waitStart = -1f;
+            }
+
+            float t = waiting
+                ? Mathf.Clamp01((Time.time - state.waitStart) / Mathf.Max(0.01f, fullGrowthSeconds))
+                : 0f;
+
+            UpdateMarker(state, key.position, hideAll, waiting, t);
         }
 
         //Remove markers whose station no longer exists
@@ -76,13 +108,14 @@ public class StationNavMarkers : MonoBehaviour
 
         foreach (var key in removeMarkers)
         {
-            if (markers.TryGetValue(key, out StationNavMarker marker) && marker != null)
-                Destroy(marker.gameObject);
+            if (markers.TryGetValue(key, out MarkerState state) && state.marker != null)
+                Destroy(state.marker.gameObject);
             markers.Remove(key);
         }
     }
+
     //Create a new marker
-    private StationNavMarker CreateMarker()
+    private MarkerState CreateMarker()
     {
         StationNavMarker marker = Instantiate(markerPrefab, rect);
 
@@ -91,11 +124,20 @@ public class StationNavMarkers : MonoBehaviour
             graphic.raycastTarget = false;
 
         marker.IsShown = true;
-        return marker;
+
+        return new MarkerState
+        {
+            marker = marker,
+            baseScale = marker.transform.localScale,
+            seed = Random.Range(0f, 100f)
+        };
     }
+
     //Update the position of a marker based on the world position of the station
-    private void UpdateMarker(StationNavMarker marker, Vector3 worldPos, bool hideAll)
+    private void UpdateMarker(MarkerState state, Vector3 worldPos, bool hideAll, bool waiting, float t)
     {
+        StationNavMarker marker = state.marker;
+
         Vector3 sp = worldCamera.WorldToScreenPoint(worldPos);
         bool behind = sp.z < 0f;
 
@@ -103,13 +145,11 @@ public class StationNavMarkers : MonoBehaviour
                         sp.x >= -onScreenMargin && sp.x <= Screen.width + onScreenMargin &&
                         sp.y >= -onScreenMargin && sp.y <= Screen.height + onScreenMargin;
 
-        bool show = !hideAll && !onScreen;
-        if (marker.IsShown != show)
-        {
-            marker.IsShown = show;
-            marker.gameObject.SetActive(show);
-        }
-        if (!show) return;
+        //Only show while a customer is waiting and the station is off screen
+        bool show = waiting && !hideAll && !onScreen;
+        if (marker.IsShown != show){marker.IsShown = show;marker.gameObject.SetActive(show);}
+
+        if (!show){marker.transform.localScale = state.baseScale * startScale;return;}
 
         //Area markers may sit in area
         Rect safe = Screen.safeArea;
@@ -127,6 +167,18 @@ public class StationNavMarkers : MonoBehaviour
         Vector2 edgePoint = center + dir * Mathf.Min(scaleX, scaleY);
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, edgePoint, canvasCamera, out Vector2 local);
-        marker.transform.localPosition = local;
+
+        //Longer wait = bigger and shakier
+        float g = Mathf.Clamp01(growthCurve.Evaluate(t));
+        marker.transform.localScale = state.baseScale * Mathf.Lerp(startScale, maxScale, g);
+
+        float magnitude = Mathf.Lerp(minShake, maxShake, g);
+        float speed = Mathf.Lerp(minShakeSpeed, maxShakeSpeed, g);
+        float noiseTime = Time.unscaledTime * speed;
+        Vector2 shake = new Vector2(
+            Mathf.PerlinNoise(noiseTime, state.seed) - 0.5f,
+            Mathf.PerlinNoise(state.seed + 31.7f, noiseTime) - 0.5f) * 2f * magnitude;
+
+        marker.transform.localPosition = local + shake;
     }
 }

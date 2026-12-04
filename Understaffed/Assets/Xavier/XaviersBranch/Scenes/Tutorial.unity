@@ -72044,11 +72044,69 @@ PrefabInstance:
       propertyPath: tutorialSteps.Array.data[5].spawnTutorialCustomer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: switchInterval
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: idleSwapInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: 'openMouths.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300000, guid: a45689fc1ec7d3244b4df98c0a1e5de6, type: 3}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: 'openMouths.Array.data[1]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 5935104e474d4b94d9cc96366d6ddb9a, type: 3}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: 'openMouths.Array.data[2]'
+      value: 
+      objectReference: {fileID: 21300000, guid: 1fd23f67e62b28e42b8698d74cf78b22, type: 3}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: 'closedMouths.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300000, guid: ce3a5220a1927a448a8449f5df5076ae, type: 3}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: 'closedMouths.Array.data[1]'
+      value: 
+      objectReference: {fileID: 21300000, guid: b47171911596cb8448162f8281edea98, type: 3}
+    - target: {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: 'closedMouths.Array.data[2]'
+      value: 
+      objectReference: {fileID: 21300000, guid: ddffe884903e5984e857426ec3732d5c, type: 3}
+    - target: {fileID: 5548089688146544129, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7429115591556240531, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: overshoot
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7429115591556240531, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: tiltDegrees
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7429115591556240531, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: exitOffset.y
+      value: -10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7429115591556240531, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: hiddenOffset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620907405262985410, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -368.11655
+      objectReference: {fileID: 0}
     - target: {fileID: 8219144602672341183, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
       propertyPath: m_Name
       value: TutorialUI
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4939520136606050270, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
+    - {fileID: 7429115591556240531, guid: b46d688385de4d64ea97971e5d3d700f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

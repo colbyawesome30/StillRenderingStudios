@@ -28,6 +28,7 @@ public class MainMenu : MonoBehaviour
     public GameObject levelsUI;
     public GameObject mainMenuUI;
     public GameObject settingsUI;
+    public GameObject creditsUI;
     public GameObject b1;
     public GameObject b2;
     public GameObject b3;
@@ -98,6 +99,7 @@ public class MainMenu : MonoBehaviour
         Show(levelsUI, chosenUI == "levelsUI");
         Show(mainMenuUI, chosenUI == "mainMenuUI");
         Show(settingsUI, chosenUI == "settingsUI");
+        Show(creditsUI, chosenUI == "creditsUI");
         Show(backToMenuUI, false);
 
         if (chosenUI == "levelsUI")
@@ -108,11 +110,15 @@ public class MainMenu : MonoBehaviour
         Show(b3, true);
     }
 
+    public void OpenCredits() => ChangeUI("creditsUI");
+    public void CloseCredits() => ChangeUI("mainMenuUI");
+
     public void CloseMainMenu()
     {
         Show(settingsUI, false);
         Show(mainMenuUI, false);
         Show(levelsUI, false);
+        Show(creditsUI, false);
         Show(backToMenuUI, true);
         Show(b1, false);
         Show(b2, false);

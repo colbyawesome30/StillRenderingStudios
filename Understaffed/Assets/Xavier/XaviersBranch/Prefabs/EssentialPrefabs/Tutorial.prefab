@@ -1037,6 +1037,127 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5548089688146544129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7620907405262985410}
+  - component: {fileID: 3512212421127234396}
+  - component: {fileID: 1211232328111121622}
+  - component: {fileID: 7429115591556240531}
+  - component: {fileID: 4939520136606050270}
+  m_Layer: 0
+  m_Name: Boss
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7620907405262985410
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5548089688146544129}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5634997889777347010}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -617.85645, y: 313.1738}
+  m_SizeDelta: {x: 500, y: 500}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3512212421127234396
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5548089688146544129}
+  m_CullTransparentMesh: 1
+--- !u!114 &1211232328111121622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5548089688146544129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: a45689fc1ec7d3244b4df98c0a1e5de6, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7429115591556240531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5548089688146544129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59affef067fb7d9418c947084c485e00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossSwoop
+  hiddenOffset: {x: 600, y: 0, z: 0}
+  swoopInTime: 0.45
+  swoopOutTime: 0.35
+  overshoot: 1.70158
+  tiltDegrees: 12
+  startHidden: 1
+--- !u!114 &4939520136606050270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5548089688146544129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ecc0ced2b5af2a478d995509e341d57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceSpriteLipSync
+  voiceSource: {fileID: 683629740061611901}
+  image: {fileID: 1211232328111121622}
+  spriteRenderer: {fileID: 0}
+  closedMouths:
+  - {fileID: 21300000, guid: a45689fc1ec7d3244b4df98c0a1e5de6, type: 3}
+  - {fileID: 21300000, guid: 5935104e474d4b94d9cc96366d6ddb9a, type: 3}
+  - {fileID: 21300000, guid: 1fd23f67e62b28e42b8698d74cf78b22, type: 3}
+  openMouths:
+  - {fileID: 21300000, guid: ce3a5220a1927a448a8449f5df5076ae, type: 3}
+  - {fileID: 21300000, guid: b47171911596cb8448162f8281edea98, type: 3}
+  - {fileID: 21300000, guid: ddffe884903e5984e857426ec3732d5c, type: 3}
+  volumeThreshold: 0.015
+  switchInterval: 0.08
+  idleSwapInterval: 0
 --- !u!1 &7070905375651175633
 GameObject:
   m_ObjectHideFlags: 0
@@ -1067,6 +1188,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7620907405262985410}
   - {fileID: 8466442028072027849}
   - {fileID: 8027769361459879181}
   - {fileID: 7937213115537173619}
@@ -1248,6 +1370,8 @@ MonoBehaviour:
   tutorialRoot: {fileID: 0}
   audioSource: {fileID: 683629740061611901}
   buttonClick: {fileID: 8300000, guid: c26655fa8318c62449f732fc2b9e3594, type: 3}
+  boss: {fileID: 0}
+  bossLeaveDelay: 0.4
   voiceSource: {fileID: 683629740061611901}
   tutorialSteps:
   - stepName: First Steps
@@ -1258,6 +1382,10 @@ MonoBehaviour:
     pauseTimer: 1
     freezeGame: 0
     stepAudio: {fileID: 8300000, guid: 5c9a16a01e2cddc499531c235508e7c3, type: 3}
+    completeOn: 0
+    autoCompleteAfter: 0
+    spawnTutorialCustomer: 0
+    dropTutorialTrash: 0
   - stepName: 'New Beginnings '
     stepID: 1
     stepDescription: Please drag a character from the roster on a work station.
@@ -1266,6 +1394,10 @@ MonoBehaviour:
     pauseTimer: 1
     freezeGame: 0
     stepAudio: {fileID: 8300000, guid: d6907248e8483d149a307552106b80d2, type: 3}
+    completeOn: 0
+    autoCompleteAfter: 0
+    spawnTutorialCustomer: 0
+    dropTutorialTrash: 0
   - stepName: Upgrades People Upgrades!
     stepID: 2
     stepDescription: Select a workstation. Watch the green circle and pop up appear.
@@ -1274,6 +1406,10 @@ MonoBehaviour:
     pauseTimer: 1
     freezeGame: 0
     stepAudio: {fileID: 8300000, guid: 7635e66467387bd48ad09eb85c08f8a4, type: 3}
+    completeOn: 0
+    autoCompleteAfter: 0
+    spawnTutorialCustomer: 0
+    dropTutorialTrash: 0
   - stepName: Better Service
     stepID: 2
     stepDescription: Upgrade the work station.
@@ -1282,6 +1418,10 @@ MonoBehaviour:
     pauseTimer: 1
     freezeGame: 0
     stepAudio: {fileID: 8300000, guid: d85795b2636c59849afd829efb4d1cd6, type: 3}
+    completeOn: 0
+    autoCompleteAfter: 0
+    spawnTutorialCustomer: 0
+    dropTutorialTrash: 0
   - stepName: Role Shift
     stepID: 2
     stepDescription: Drag the worker to a different station.
@@ -1290,6 +1430,10 @@ MonoBehaviour:
     pauseTimer: 1
     freezeGame: 0
     stepAudio: {fileID: 8300000, guid: 061db29087d071e4e94d91d57bf02987, type: 3}
+    completeOn: 0
+    autoCompleteAfter: 0
+    spawnTutorialCustomer: 0
+    dropTutorialTrash: 0
   - stepName: The Customer Is Always Right
     stepID: 2
     stepDescription: Do not let the customers become unhappy. Move employees based
@@ -1299,6 +1443,10 @@ MonoBehaviour:
     pauseTimer: 1
     freezeGame: 0
     stepAudio: {fileID: 8300000, guid: 7366e30c6717a7e4a809882145031e5f, type: 3}
+    completeOn: 0
+    autoCompleteAfter: 0
+    spawnTutorialCustomer: 0
+    dropTutorialTrash: 0
   - stepName: Tutorial Complete
     stepID: 2
     stepDescription: Tutorial completed! Survive the shift and you are hired full
@@ -1308,6 +1456,10 @@ MonoBehaviour:
     pauseTimer: 0
     freezeGame: 0
     stepAudio: {fileID: 8300000, guid: 15debc3fa827a8f41b33e631953da66b, type: 3}
+    completeOn: 0
+    autoCompleteAfter: 0
+    spawnTutorialCustomer: 0
+    dropTutorialTrash: 0
 --- !u!82 &683629740061611901
 AudioSource:
   m_ObjectHideFlags: 0
