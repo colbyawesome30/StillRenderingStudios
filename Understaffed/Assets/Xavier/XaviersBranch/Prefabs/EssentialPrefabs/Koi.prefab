@@ -5398,6 +5398,7 @@ GameObject:
   - component: {fileID: 7096269773661150372}
   - component: {fileID: 5136498570858685364}
   - component: {fileID: 4803172121730648004}
+  - component: {fileID: 1237485933322860916}
   m_Layer: 7
   m_Name: Koi
   m_TagString: Untagged
@@ -5437,7 +5438,7 @@ CapsuleCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -5575,6 +5576,7 @@ MonoBehaviour:
   patienceBar: {fileID: 255015221220192979}
   patienceSlider: {fileID: 2432890232593058218}
   rageSmoke: {fileID: 4519855937197247331}
+  FreezePatience: 0
   orderDisplay: {fileID: 7240284325359551801}
   desire: 0
   order: []
@@ -5694,7 +5696,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   liftHeight: 1
-  dragWorker: {fileID: 0}
+  dragWorker: {fileID: 1237485933322860916}
 --- !u!114 &7096269773661150372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5709,7 +5711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpriteAgentAnimator
   animator: {fileID: 5157512615573726353}
   spriteRenderer: {fileID: 2939512714764635389}
-  sideSpriteFacesLeft: 1
+  sideSpriteFacesLeft: 0
   moveThreshold: 0.1
   axisSwitchBias: 1.3
   axisHoldTime: 0.25
@@ -5753,6 +5755,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisualCustomerLink
   cutsceneCustomers: {fileID: 5519701519376992259, guid: 6b9cd1a920fb71a43b22f2573954dd53, type: 3}
+--- !u!114 &1237485933322860916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5519701519376992259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee744e057a502ff4c958b9ff6594b91c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DragWorker
+  dropRadius: 2
+  navSampleRadius: 2
+  audioSource: {fileID: 8682110451783221504}
+  sucessSound: {fileID: 8300000, guid: 86a15bbf537b44946b6f097c636cebaa, type: 3}
+  clickSound: {fileID: 8300000, guid: a5f34fc733c377348a81446a208640dc, type: 3}
 --- !u!1 &6687777813187035076
 GameObject:
   m_ObjectHideFlags: 0

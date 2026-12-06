@@ -12,8 +12,11 @@ public class WorkStation : MonoBehaviour, IInteractable
     [Range(1f, 6f)] public float glowIntensity = 2.5f;
     [Range(0f, 6f)] public float glowEmission = 1.5f;
     public float glowPulseSpeed = 1.2f;
+    public bool attendedGlow = true;
+    public Color attendedColor = new Color(0.2f, 1f, 0.3f, 1f);
+
     private const float RendererRefreshInterval = 1f;
-    private enum VisualState { None, Glow, Alert }
+    private enum VisualState { None, Glow, Attended, Alert }
     private VisualState visualState = VisualState.None;
     private float nextRefreshTime;
 
@@ -57,6 +60,10 @@ public class WorkStation : MonoBehaviour, IInteractable
     private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
     private readonly List<Renderer> blinkRenderers = new List<Renderer>();
     private MaterialPropertyBlock blinkBlock;
+
+    //A worker is standing at this station
+    public bool IsAttended { get; private set; }
+    public void SetAttended(bool attended) => IsAttended = attended;
 
     //Station blinks while any of them needs attention
     public void SetNeedsAttention(Object source, bool needs)
@@ -105,6 +112,7 @@ public class WorkStation : MonoBehaviour, IInteractable
         if (!BuildMode.Active)
         {
             if (NeedsAttention) want = VisualState.Alert;
+            else if (IsAttended && attendedGlow) want = VisualState.Attended;
             else if (idleGlow) want = VisualState.Glow;
         }
 
@@ -133,16 +141,18 @@ public class WorkStation : MonoBehaviour, IInteractable
         }
         else
         {
+            Color baseGlow = visualState == VisualState.Attended ? attendedColor : glowColor;
+
             float t = Mathf.Sin(Time.unscaledTime * glowPulseSpeed) * 0.5f + 0.5f;
             float k = t * glowStrength;
-            Color peak = glowColor * glowIntensity;
+            Color peak = baseGlow * glowIntensity;
             peak.a = 1f;
             Color tint = Color.Lerp(Color.white, peak, k);
 
             blinkBlock.Clear();
             blinkBlock.SetColor(ColorId, tint);
             blinkBlock.SetColor(BaseColorId, tint);
-            blinkBlock.SetColor(EmissionId, glowColor * (glowEmission * k));
+            blinkBlock.SetColor(EmissionId, baseGlow * (glowEmission * k));
             foreach (var r in blinkRenderers)
                 if (r != null) r.SetPropertyBlock(blinkBlock);
         }

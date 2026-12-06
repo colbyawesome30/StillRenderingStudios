@@ -8,6 +8,7 @@ public class SimpleNavigation : MonoBehaviour
     private Transform spawnPoint;
     private System.Action onArrivedAtSpawn;
     private UpgradeManager targetStation;
+    private WorkStation attendedStation;
     private float stoppedTimer;
     private SpriteRenderer spriteRenderer;
     public bool IsSuspended { get; set; }
@@ -26,11 +27,33 @@ public class SimpleNavigation : MonoBehaviour
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
+    private void OnDisable() => SetStationAttended(false);
+
     public void Initialize(Transform spawn) => spawnPoint = spawn;
+
+    //Mark the station this worker is standing at as attended (or not)
+    private void SetStationAttended(bool attended)
+    {
+        if (attended)
+        {
+            if (targetStation == null || !targetStation.HasRealWorker) return;
+
+            if (attendedStation == null)
+                attendedStation = WorkStation.All.Find(s => s.upgradeManager == targetStation);
+
+            if (attendedStation != null) attendedStation.SetAttended(true);
+        }
+        else if (attendedStation != null)
+        {
+            attendedStation.SetAttended(false);
+            attendedStation = null;
+        }
+    }
 
     //Go to work station
     public void GoToStation(Transform stationTarget, UpgradeManager station)
     {
+        SetStationAttended(false); // must run before targetStation changes
         targetStation = station;
         onArrivedAtSpawn = null;
         State = NavState.MovingToStation;
@@ -43,6 +66,7 @@ public class SimpleNavigation : MonoBehaviour
     //Called when the worker is picked up: forget the old station completely
     public void DetachFromStation()
     {
+        SetStationAttended(false);
         targetStation = null;
         State = NavState.Idle;
         workerLeftOrRight = false;
@@ -52,6 +76,7 @@ public class SimpleNavigation : MonoBehaviour
     //Go back and despawn
     public void ReturnToSpawnAndDespawn(System.Action onArrived)
     {
+        SetStationAttended(false);
         targetStation = null;
         onArrivedAtSpawn = onArrived;
         State = NavState.MovingToSpawn;
@@ -93,6 +118,7 @@ public class SimpleNavigation : MonoBehaviour
         {
             State = NavState.Idle;
             SetIdleOrientation();
+            SetStationAttended(true);
         }
     }
 
