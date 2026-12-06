@@ -25,6 +25,7 @@ public class WorkStation : MonoBehaviour, IInteractable
     public string markerLabelOverride;
     public Sprite markerImage;
     public bool workerLeftOrRight;
+    public bool idleFront;
     public string MarkerLabel =>
         string.IsNullOrEmpty(markerLabelOverride) ? stationName : markerLabelOverride;
 

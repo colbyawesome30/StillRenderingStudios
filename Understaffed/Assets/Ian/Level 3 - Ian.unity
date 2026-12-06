@@ -6380,6 +6380,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5566856899577540777, guid: 36dcf4dd09f944b4fa5fd401b4859a48, type: 3}
+      propertyPath: idleFront
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7060545431456845866, guid: 36dcf4dd09f944b4fa5fd401b4859a48, type: 3}
       propertyPath: items.Array.size
       value: 4
@@ -10691,6 +10695,10 @@ PrefabInstance:
     - target: {fileID: 2178264073897927983, guid: 36dcf4dd09f944b4fa5fd401b4859a48, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5566856899577540777, guid: 36dcf4dd09f944b4fa5fd401b4859a48, type: 3}
+      propertyPath: idleFront
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7060545431456845866, guid: 36dcf4dd09f944b4fa5fd401b4859a48, type: 3}
       propertyPath: stats

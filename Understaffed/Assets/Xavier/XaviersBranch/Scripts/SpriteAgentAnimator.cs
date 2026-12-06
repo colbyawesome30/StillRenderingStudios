@@ -23,6 +23,7 @@ public class SpriteAgentAnimator : MonoBehaviour
     //Animation state references
     private static readonly int IsMovingSide = Animator.StringToHash("isMovingSide");
     private static readonly int IsMovingFront = Animator.StringToHash("isMovingFront");
+    private static readonly int IsIdleFront = Animator.StringToHash("IsIdleFront");
 
     //Runtime variables
     private NavMeshAgent agent;
@@ -47,6 +48,11 @@ public class SpriteAgentAnimator : MonoBehaviour
     {
         if (animator == null) return;
         if (cam == null) cam = Camera.main;
+
+        bool idleFront = nav != null
+                      && nav.State == SimpleNavigation.NavState.Idle
+                      && nav.IdleFront;
+        animator.SetBool(IsIdleFront, idleFront);
 
         Vector3 vel = agent.desiredVelocity;
         vel.y = 0f;
@@ -108,5 +114,6 @@ public class SpriteAgentAnimator : MonoBehaviour
         //Only flip while actually walking, never while idle at a station
         bool walking = nav == null || nav.State != SimpleNavigation.NavState.Idle;
         if (walking && movingSide && spriteRenderer != null && Mathf.Abs(sideAmount) > flipDeadzone)
-            spriteRenderer.flipX = (sideAmount > 0f) == sideSpriteFacesLeft;}
+            spriteRenderer.flipX = (sideAmount > 0f) == sideSpriteFacesLeft;
+    }
 }

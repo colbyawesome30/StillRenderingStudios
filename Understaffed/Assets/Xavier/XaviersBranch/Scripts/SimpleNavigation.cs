@@ -8,11 +8,14 @@ public class SimpleNavigation : MonoBehaviour
     private Transform spawnPoint;
     private System.Action onArrivedAtSpawn;
     private UpgradeManager targetStation;
+    private WorkStation targetWorkStation;
     private WorkStation attendedStation;
     private float stoppedTimer;
     private SpriteRenderer spriteRenderer;
     public bool IsSuspended { get; set; }
     public bool workerLeftOrRight { get; set; }
+
+    public bool IdleFront { get; private set; }
 
     private const float arriveTolerance = 0.1f;
     private const float stuckTime = 0.75f;
@@ -55,6 +58,7 @@ public class SimpleNavigation : MonoBehaviour
     {
         SetStationAttended(false); // must run before targetStation changes
         targetStation = station;
+        targetWorkStation = WorkStation.All.Find(s => s.upgradeManager == station);
         onArrivedAtSpawn = null;
         State = NavState.MovingToStation;
         stoppedTimer = 0f;
@@ -68,6 +72,7 @@ public class SimpleNavigation : MonoBehaviour
     {
         SetStationAttended(false);
         targetStation = null;
+        targetWorkStation = null;
         State = NavState.Idle;
         workerLeftOrRight = false;
         ResetIdleOrientation();
@@ -78,6 +83,7 @@ public class SimpleNavigation : MonoBehaviour
     {
         SetStationAttended(false);
         targetStation = null;
+        targetWorkStation = null;
         onArrivedAtSpawn = onArrived;
         State = NavState.MovingToSpawn;
         stoppedTimer = 0f;
@@ -124,17 +130,26 @@ public class SimpleNavigation : MonoBehaviour
 
     public void SetIdleOrientation()
     {
-        if (targetStation != null)
-            workerLeftOrRight = targetStation.workerLeftOrRight;
+        IdleFront = targetWorkStation != null && targetWorkStation.idleFront;
 
         //Clear any leftover walking flip so only the station flag decides facing
         if (spriteRenderer != null) spriteRenderer.flipX = false;
+
+        if (IdleFront)
+        {
+            transform.localScale = Vector3.one;
+            return;
+        }
+
+        if (targetStation != null)
+            workerLeftOrRight = targetStation.workerLeftOrRight;
 
         transform.localScale = new Vector3(workerLeftOrRight ? -1f : 1f, 1f, 1f);
     }
 
     public void ResetIdleOrientation()
     {
-        transform.localScale = new Vector3(1f, 1f, 1f);
+        IdleFront = false;
+        transform.localScale = Vector3.one;
     }
 }

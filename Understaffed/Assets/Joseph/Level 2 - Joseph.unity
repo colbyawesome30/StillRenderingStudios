@@ -33093,6 +33093,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 478661971}
     m_Modifications:
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: idleFront
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5234960538074726439, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
       propertyPath: m_Name
       value: OutdoorRegister (1)
@@ -93111,8 +93115,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 478661971}
     m_Modifications:
     - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
-      propertyPath: workerLeftOrRight
+      propertyPath: idleFront
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: workerLeftOrRight
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
       propertyPath: extraBlinkObjects.Array.size
