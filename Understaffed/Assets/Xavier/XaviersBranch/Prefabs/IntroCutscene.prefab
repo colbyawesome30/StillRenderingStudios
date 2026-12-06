@@ -266,10 +266,11 @@ MonoBehaviour:
   panicTime: 2
   maxStagger: 0.4
   endHold: 0.3
-  bossAnnounceSound: {fileID: 8300000, guid: f8fd55b9fafe2bd4cb6788bc22ceac27, type: 3}
+  bossAnnounceSound: {fileID: 8300000, guid: dbfbdcce7acbd9a41959b2e57a33b1cd, type: 3}
   popInSound: {fileID: 8300000, guid: a5f34fc733c377348a81446a208640dc, type: 3}
   startSound: {fileID: 8300000, guid: c8a95e5285aa17c4e8379cf664e17e7c, type: 3}
   audioSource: {fileID: 1202192780600672119}
+  voiceGain: 3
   shakeAmount: 0.12
   shakeFrequency: 45
   hopHeight: 0.25

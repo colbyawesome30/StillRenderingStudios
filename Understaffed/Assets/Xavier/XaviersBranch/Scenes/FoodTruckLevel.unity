@@ -63922,6 +63922,99 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5fe65fed353c5584f800bdb569dff3a6, type: 3}
+--- !u!1001 &1930302976
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364982604179640872, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[0].text
+      value: Welcome to your fourth shift!
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[1].text
+      value: A little out of place?
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[2].text
+      value: Thats okay, its a short shift.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[3].text
+      value: The company needs you to do good here.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[4].text
+      value: Do good or your fired!
+      objectReference: {fileID: 0}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[2].managerSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: ddffe884903e5984e857426ec3732d5c, type: 3}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[3].managerSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 1fd23f67e62b28e42b8698d74cf78b22, type: 3}
+    - target: {fileID: 5428316155941322496, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: sequences.Array.data[0].lines.Array.data[4].managerSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 5935104e474d4b94d9cc96366d6ddb9a, type: 3}
+    - target: {fileID: 8752135844020332980, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
+      propertyPath: m_Name
+      value: Dialogue
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b051af9ff84494d4d9b8f133547c652d, type: 3}
 --- !u!1001 &1931279090
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71457,3 +71550,4 @@ SceneRoots:
   - {fileID: 260920359}
   - {fileID: 569711381}
   - {fileID: 1143053423}
+  - {fileID: 1930302976}

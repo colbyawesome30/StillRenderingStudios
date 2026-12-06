@@ -231,7 +231,7 @@ public class WorkStation : MonoBehaviour, IInteractable
     //What happens when interacted with
     public void Interact(RaycastHit hit)
     {
-        if (PayWall.TabOpen|| InGameSettings.SettingsIsOpen) return; 
+        if (PayWall.TabOpen || InGameSettings.SettingsIsOpen || DialogueManager.IsOpen) return;
         if (UIOpen && selected != this) return;
 
         Debug.Log($"{gameObject.name} was tapped at {hit.point}");

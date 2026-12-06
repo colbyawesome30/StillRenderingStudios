@@ -98,7 +98,7 @@ public class CutsceneStart : MonoBehaviour
         //Bad setup causes no cutscene
         if (!Initialize())
         {
-            EndCutscene();
+            StartCoroutine(EndAfterDialogue());
             return;
         }
 
@@ -108,6 +108,13 @@ public class CutsceneStart : MonoBehaviour
         if (holdSpawnerDuringCutscene && customerSpawner != null) customerSpawner.HoldSpawning = true;
         StartCoroutine(CutsceneRoutine());
     }
+
+    private IEnumerator EndAfterDialogue()
+    {
+        while (DialogueManager.Blocking) yield return null;
+        EndCutscene();
+    }
+
     private bool Initialize()
     {
         customerSpawner = FindAnyObjectByType<CustomerSpawner>();
@@ -317,6 +324,8 @@ public class CutsceneStart : MonoBehaviour
     {
         try
         {
+            while (DialogueManager.Blocking) yield return null;
+
             float popSpacing = walkers.Count > 1
                 ? Mathf.Max(0f, (popInDuration - popAnimTime) / (walkers.Count - 1))
                 : 0f;
