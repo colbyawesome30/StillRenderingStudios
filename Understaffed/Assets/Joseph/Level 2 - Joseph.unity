@@ -3799,6 +3799,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 526faab174ed186498d26a4166295c51, type: 2}
     - target: {fileID: 919132149155446097, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
       propertyPath: m_Name
       value: Road A (3)
@@ -16204,6 +16208,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: IntroCutscene
       objectReference: {fileID: 0}
+    - target: {fileID: 5830134573011357142, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6142692629010636215, guid: 8e326b8602d36f64c8525c62f9de3d9d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 43.05108
@@ -16309,6 +16317,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 526faab174ed186498d26a4166295c51, type: 2}
     - target: {fileID: 919132149155446097, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
       propertyPath: m_Name
       value: Road A
@@ -30811,6 +30823,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 526faab174ed186498d26a4166295c51, type: 2}
     - target: {fileID: 919132149155446097, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
       propertyPath: m_Name
       value: Road A (2)
@@ -51040,6 +51056,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 526faab174ed186498d26a4166295c51, type: 2}
     - target: {fileID: 919132149155446097, guid: 452c25618191f1845a2a595521fc2fcc, type: 3}
       propertyPath: m_Name
       value: Road A (1)
@@ -93090,6 +93110,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 478661971}
     m_Modifications:
+    - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
+      propertyPath: workerLeftOrRight
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3385488420973678119, guid: 550476bced91ef64b8829a8d7bbc2480, type: 3}
       propertyPath: extraBlinkObjects.Array.size
       value: 1
