@@ -27,7 +27,7 @@ RectTransform:
   m_GameObject: {fileID: 322509742596986673}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1891804886558365641}
@@ -35,7 +35,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 273, y: 27.75}
+  m_AnchoredPosition: {x: 461.21436, y: -42.249992}
   m_SizeDelta: {x: 250, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3502400148892991068
@@ -102,17 +102,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 435436742707874664}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4183181899002946193}
-  m_Father: {fileID: 5962970688313442840}
+  m_Father: {fileID: 8887352412941301459}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 208.25, y: -179.75}
+  m_AnchoredPosition: {x: 460.46436, y: -199.57143}
   m_SizeDelta: {x: 250, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6875967233641258378
@@ -420,6 +420,7 @@ GameObject:
   - component: {fileID: 8887352412941301459}
   - component: {fileID: 3775839115013090822}
   - component: {fileID: 3549627894958739990}
+  - component: {fileID: 5140118976010664964}
   m_Layer: 5
   m_Name: manager
   m_TagString: Untagged
@@ -436,16 +437,17 @@ RectTransform:
   m_GameObject: {fileID: 4740958548253710712}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6017761994263744290}
+  - {fileID: 3297954609874347203}
   m_Father: {fileID: 5962970688313442840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -65, y: -129}
-  m_SizeDelta: {x: 400, y: 400}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 307.75, y: 235.25}
+  m_SizeDelta: {x: 0, y: 953}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3775839115013090822
 CanvasRenderer:
@@ -485,6 +487,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5140118976010664964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4740958548253710712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
+  m_AspectMode: 2
+  m_AspectRatio: 1
 --- !u!1 &5401047507168392948
 GameObject:
   m_ObjectHideFlags: 0
@@ -538,6 +554,7 @@ MonoBehaviour:
   slideDuration: 0.4
   sequences:
   - name: Intro
+    playOnce: 1
     lines:
     - managerSprite: {fileID: 21300000, guid: ce3a5220a1927a448a8449f5df5076ae, type: 3}
       text: Welcome to your first shift!
@@ -551,7 +568,6 @@ MonoBehaviour:
   playOnStart: 1
   startSequenceIndex: 0
   startDelay: 0.5
-  waitForTutorial: 1
 --- !u!1 &5915890550689693577
 GameObject:
   m_ObjectHideFlags: 0
@@ -585,7 +601,6 @@ RectTransform:
   m_Children:
   - {fileID: 9060626054407815962}
   - {fileID: 8887352412941301459}
-  - {fileID: 3297954609874347203}
   m_Father: {fileID: 3364982604179640872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

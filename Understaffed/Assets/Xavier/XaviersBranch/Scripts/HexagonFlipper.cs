@@ -10,7 +10,7 @@ public class HexagonFlipper : MonoBehaviour
         Local_Y,
         Local_Z
     }
-
+    
     [SerializeField] private Transform[] partsToFlip;
     [SerializeField] private FlipAxis axis = FlipAxis.Local_X;
     [SerializeField] private float flipDuration = 0.6f;

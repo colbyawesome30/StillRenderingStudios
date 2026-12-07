@@ -34,7 +34,8 @@ public class InteractScript : MonoBehaviour
 
     private void Update()
     {
-        if (WorkStation.UIOpen || BuildMode.Active || Roster.UIDragging)
+        if (WorkStation.UIOpen || BuildMode.Active || Roster.UIDragging
+            || DialogueManager.Blocking || IntroSequence.Playing)
         {
             pressing = false;
             return;
