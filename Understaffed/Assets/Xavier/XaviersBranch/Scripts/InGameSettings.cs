@@ -7,6 +7,7 @@ using System.Dynamic;
 public class InGameSettings : MonoBehaviour
 {
     [SerializeField] private GameObject inGameSettings;
+    [SerializeField] private GameObject tutorial;
     [SerializeField] private GameObject roster;
     [SerializeField] private GameObject builder;
     [SerializeField] private GameObject header;
@@ -51,6 +52,10 @@ public class InGameSettings : MonoBehaviour
     public void ToggleSettings(bool Toggle)
     {
         inGameSettings.SetActive(Toggle);
+        if (tutorial != null)
+        {
+            tutorial.SetActive(!Toggle);
+        }
 
         header.SetActive(!Toggle);
         //temp

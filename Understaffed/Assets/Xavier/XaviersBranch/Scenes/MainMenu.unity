@@ -16223,8 +16223,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1059222301}
   m_HandleRect: {fileID: 1059222300}
   m_Direction: 2
-  m_Value: -0.0000015428503
-  m_Size: 0.6034112
+  m_Value: -0.0000020057053
+  m_Size: 0.6044
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -17903,7 +17903,7 @@ MonoBehaviour:
     endlessButton: {fileID: 1734747189}
   - sceneName: Level 2 - Joseph
     buttonImage: {fileID: 1353061432}
-    starsToWin: 3.5
+    starsToWin: 2
     padRenderer: {fileID: 1096200959}
     padMaterialIndex: 1
     endlessButton: {fileID: 524909450}
@@ -17915,19 +17915,19 @@ MonoBehaviour:
     endlessButton: {fileID: 329143942}
   - sceneName: Level 4 - Gas Station
     buttonImage: {fileID: 1353061432}
-    starsToWin: 4
+    starsToWin: 3.5
     padRenderer: {fileID: 122624055}
     padMaterialIndex: 1
     endlessButton: {fileID: 1682867437}
   - sceneName: FoodTruckLevel
     buttonImage: {fileID: 1353061432}
-    starsToWin: 4.2
+    starsToWin: 3
     padRenderer: {fileID: 272065333}
     padMaterialIndex: 1
     endlessButton: {fileID: 461671726}
   - sceneName: Level 1
     buttonImage: {fileID: 400249051}
-    starsToWin: 3
+    starsToWin: 3.1
     padRenderer: {fileID: 212494521}
     padMaterialIndex: 1
     endlessButton: {fileID: 2101594993}
@@ -19928,8 +19928,8 @@ Transform:
   m_GameObject: {fileID: 1669187185}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.30233, y: 0.19, z: -11.162029}
-  m_LocalScale: {x: 100, y: 4, z: 2}
+  m_LocalPosition: {x: -12.30233, y: 0.19, z: -8.53}
+  m_LocalScale: {x: 100, y: 4, z: 5.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -30478,7 +30478,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 395.60065}
+  m_AnchoredPosition: {x: 0, y: 395.60077}
   m_SizeDelta: {x: 0, y: 1000}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1872409589
@@ -31956,8 +31956,8 @@ Transform:
   m_GameObject: {fileID: 1998947399}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.30233, y: 0.19, z: 18.33797}
-  m_LocalScale: {x: 100, y: 4, z: 2}
+  m_LocalPosition: {x: -12.30233, y: 0.19, z: 13.94}
+  m_LocalScale: {x: 100, y: 4, z: 8.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

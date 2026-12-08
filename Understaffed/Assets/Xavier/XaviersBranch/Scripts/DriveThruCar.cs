@@ -17,6 +17,7 @@ public class DriveThruCar : MonoBehaviour, IStationCustomer
     [SerializeField] private float modelYawOffset = -90f;
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip honkSound;
+    [SerializeField] private Vector2 honkInterval = new Vector2(6f, 14f);
 
     //car move var
     public CarMovementVar carMoveVar;
@@ -27,6 +28,7 @@ public class DriveThruCar : MonoBehaviour, IStationCustomer
 
     private float patience, maxPatience, overflowAnger;
     private bool beingServed, joinedLine, enraged;
+    private float nextHonkTime;
 
     private enum State { Queueing, Leaving }
     private State state = State.Queueing;
@@ -192,17 +194,30 @@ public class DriveThruCar : MonoBehaviour, IStationCustomer
     {
         if (state == State.Queueing) TickQueueing(); else TickLeaving();
     }
+    private void Honk()
+    {
+        if (audioSource == null || honkSound == null) return;
+        audioSource.volume = 0.5f;
+        audioSource.pitch = Random.Range(0.92f, 1.08f);
+        audioSource.PlayOneShot(honkSound);
+    }
+
     //Check if car is angry and leave
     private void TickQueueing()
     {
-        if (AtSpot) 
+        if (AtSpot && !joinedLine)
         {
             joinedLine = true;
-            int honkChance = UnityEngine.Random.Range(1, 3);
-            if (honkChance == 1) {audioSource?.PlayOneShot(honkSound);}
+            nextHonkTime = Time.time + Random.Range(honkInterval.x, honkInterval.y);
         }
 
-        if (joinedLine && !beingServed && !enraged) {DrainPatience();}
+        if (joinedLine && !beingServed && Time.time >= nextHonkTime)
+        {
+            Honk();
+            nextHonkTime = Time.time + Random.Range(honkInterval.x, honkInterval.y) * (enraged ? 0.4f : 1f);
+        }
+
+        if (joinedLine && !beingServed && !enraged) { DrainPatience(); }
 
         //Angry car reached the front leave without being served
         if (enraged && AtSpot && station.line.IndexOf(this) == 0)
